@@ -107,6 +107,24 @@
   .mkt-dash ul { margin: 18px 0 0; padding-left: 18px; display: grid; gap: 8px; color: var(--ink-2); }
   .mkt-dash .mkt-dash__links { margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; }
   .mkt-dash a.mkt-dash__text { color: var(--ink); }
+  .mkt-gcard > img.mkt-gcard__before { opacity: 1; transform: none; width: 34%; height: auto; left: auto; bottom: auto; top: var(--sp-4); right: var(--sp-4); }
+  .mkt-gcard__tag { position: absolute; right: calc(var(--sp-4) + 6px); top: calc(var(--sp-4) + 6px); z-index: 3; font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #fff; background: rgba(0,0,0,.62); padding: 3px 7px; border-radius: 5px; }
+  .mkt-hero__works { margin-top: 14px; font-size: 14px; color: var(--ink-2); }
+  .mkt-hero__works a { color: var(--ink); }
+  .mkt-before { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-top: 22px; }
+  @media (max-width: 900px) { .mkt-before { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 520px) { .mkt-before { grid-template-columns: 1fr; } }
+  .mkt-before a { display: block; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; text-decoration: none; color: var(--ink); background: var(--paper, transparent); }
+  .mkt-before a:hover { border-color: var(--ink); }
+  .mkt-before b { display: block; font-size: 16px; margin-bottom: 4px; }
+  .mkt-before span { font-size: 14px; color: var(--ink-2); }
+  .mkt-founder { margin-top: 28px; display: flex; gap: 18px; flex-wrap: wrap; align-items: baseline; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 22px; }
+  .mkt-founder p { max-width: 62ch; color: var(--ink-2); }
+  .mkt-works { margin-top: 18px; font-size: 14px; color: var(--ink-2); }
+  .wa-float { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 40; display: inline-flex; align-items: center; gap: 8px; background: #1f7a4d; color: #fff !important; text-decoration: none !important; font: 600 14px/1 'General Sans', system-ui, sans-serif; padding: 12px 16px; border-radius: 999px; box-shadow: 0 10px 24px -10px rgba(0,0,0,.45); }
+  .wa-float:hover { background: #18663f; }
+  .wa-float svg { width: 18px; height: 18px; flex: 0 0 auto; }
+  @media (max-width: 520px) { .wa-float span { display: none; } .wa-float { padding: 13px; } }
 </style>
 <script type="application/ld+json">
 [
@@ -305,7 +323,9 @@
       </p>
       <div class="mkt-hero__cta">
         <a class="mkt-btn mkt-btn--primary" href="/furniture/">Try the live demo →</a>
+        <a class="mkt-btn mkt-btn--ghost" href="/plans/">Put it on your store</a>
       </div>
+      <p class="mkt-hero__works">Shopify app · WooCommerce · any website · <a href="/studio/">in your showroom</a> · or WhatsApp <a href="https://wa.me/919866607766?text=Hi%20Harsh%2C%20I%20saw%20Gruha%27s%20See%20it%20in%20your%20room%20and%20would%20like%20to%20know%20more%20for%20my%20brand." rel="noopener">+91 98666 07766</a></p>
       <p class="mkt-hero__note">
         <span class="mkt-dot" aria-hidden="true"></span>
         Free to try · No login · Nothing edited in your theme
@@ -394,7 +414,7 @@
   <div class="mkt-wrap">
     <div class="mkt-sect-head">
       <p class="mkt-eyebrow">How it works</p>
-      <h2 class="mkt-h2">How it works</h2>
+      <h2 class="mkt-h2">From a phone photo to a priced room</h2>
       <p class="mkt-sectlead">One room, four steps — from your customer&rsquo;s phone photo to a priced room in about a minute.</p>
     </div>
     <div class="mkt-how__grid">
@@ -440,30 +460,35 @@
       <figure class="mkt-gcard" role="button" tabindex="0" data-g="bowl" aria-label="Enlarge: On a surface · bowl on a coffee table">
         <img width="1100" height="614" src="/media/renders/g_bowl_after.jpg" alt="A living room with a blue chinoiserie fruit bowl placed on the marble coffee table" loading="lazy" decoding="async">
         <img width="1100" height="614" class="mkt-gcard__before" src="/media/renders/g_bowl_before.jpg" alt="The same living room before, without the bowl" loading="lazy" decoding="async">
+        <span class="mkt-gcard__tag" aria-hidden="true">Their photo</span>
         <span class="mkt-gcard__zoom" aria-hidden="true">⤢</span>
         <figcaption class="mkt-gcard__label">On a surface · bowl on a coffee table</figcaption>
       </figure>
       <figure class="mkt-gcard" role="button" tabindex="0" data-g="mirror" aria-label="Enlarge: Against a wall · floor mirror">
         <img width="1100" height="614" src="/media/renders/g_mirror_after.jpg" alt="A bedroom with a tall distressed floor mirror leaning against the right wall" loading="lazy" decoding="async">
         <img width="1100" height="619" class="mkt-gcard__before" src="/media/renders/g_mirror_before.jpg" alt="The same bedroom before, without the mirror" loading="lazy" decoding="async">
+        <span class="mkt-gcard__tag" aria-hidden="true">Their photo</span>
         <span class="mkt-gcard__zoom" aria-hidden="true">⤢</span>
         <figcaption class="mkt-gcard__label">Against a wall · floor mirror</figcaption>
       </figure>
       <figure class="mkt-gcard" role="button" tabindex="0" data-g="table" aria-label="Enlarge: In place of something · side table swap">
         <img width="1100" height="614" src="/media/renders/g_table_after.jpg" alt="A bedroom where the bedside table has been swapped for an ornamental blue-and-white pedestal side table" loading="lazy" decoding="async">
         <img width="1100" height="619" class="mkt-gcard__before" src="/media/renders/g_table_before.jpg" alt="The same bedroom before, with the original bedside table" loading="lazy" decoding="async">
+        <span class="mkt-gcard__tag" aria-hidden="true">Their photo</span>
         <span class="mkt-gcard__zoom" aria-hidden="true">⤢</span>
         <figcaption class="mkt-gcard__label">In place of something · side table swap</figcaption>
       </figure>
       <figure class="mkt-gcard" role="button" tabindex="0" data-g="console" aria-label="Enlarge: At its real size · entryway console">
         <img width="1100" height="614" src="/media/renders/g_console_after.jpg" alt="An entryway where the dark wooden console has been swapped for a white carved console, rendered about 108 cm wide against a stated 106 cm — narrower than the piece it replaced, with floor and wall visible at its right end" loading="lazy" decoding="async">
         <img width="1100" height="614" class="mkt-gcard__before" src="/media/renders/g_console_before.jpg" alt="The same entryway before, with the original dark wooden console" loading="lazy" decoding="async">
+        <span class="mkt-gcard__tag" aria-hidden="true">Their photo</span>
         <span class="mkt-gcard__zoom" aria-hidden="true">⤢</span>
         <figcaption class="mkt-gcard__label">At its real size · entryway console</figcaption>
       </figure>
       <figure class="mkt-gcard mkt-gcard--wide" role="button" tabindex="0" data-g="look" aria-label="Enlarge: Four pieces at once · one bedroom">
         <img width="1600" height="893" src="/media/renders/g_look_after.jpg" alt="A bedroom with four décor pieces added in one render: a jute round mirror on the wall, a chevron planter by the window, a woven basket at the foot of the bed and tealight holders on the nightstand" loading="lazy" decoding="async">
         <img width="1600" height="900" class="mkt-gcard__before" src="/media/renders/g_look_before.jpg" alt="The same bedroom before, without any of the four pieces" loading="lazy" decoding="async">
+        <span class="mkt-gcard__tag" aria-hidden="true">Their photo</span>
         <span class="mkt-gcard__zoom" aria-hidden="true">⤢</span>
         <figcaption class="mkt-gcard__label">Four pieces at once · one bedroom</figcaption>
       </figure>
@@ -538,6 +563,24 @@
       </div>
     </div>
     <a href="/dashboard.html?sample=1" aria-label="Open the sample dashboard"><img src="/media/dashboard-sample.jpg" width="1920" height="1350" loading="lazy" alt="Sample Gruha dashboard: renders used, the shopper journey from opening the button to sharing on WhatsApp, a per-product table, and orders from shoppers who saw it in their room. Illustrative numbers."></a>
+  </div>
+</section>
+
+<section id="before-you-decide" class="mkt-section">
+  <div class="mkt-wrap">
+    <p class="mkt-eyebrow">Before you decide</p>
+    <h2 class="mkt-h2">What a careful brand asks us first</h2>
+    <div class="mkt-before">
+      <a href="/security/"><b>Their photo stays private</b><span>Consent first, never public, deleted after 90 days, not used to train AI.</span></a>
+      <a href="/plans/"><b>No surprise bill</b><span>Previews stop at your credits. Failed renders are refunded.</span></a>
+      <a href="/security/"><b>Only on your site</b><span>Your key works on your own domains. Nothing in your theme is edited.</span></a>
+      <a href="/how-we-measure/"><b>Numbers you can check</b><span>Every dashboard figure says what it counts, and what it doesn&rsquo;t prove.</span></a>
+    </div>
+    <p class="mkt-works">Works with: Shopify (app) · WooCommerce · any website (one script tag) · WhatsApp for your sales team · <a href="/studio/">Studio for showrooms</a></p>
+    <div class="mkt-founder">
+      <p><b>Who&rsquo;s behind Gruha.</b> Harsh Garg, in Hyderabad. You talk to the person who builds it, and every brand is set up and tested by hand before going live. <a href="/about/">About Gruha</a></p>
+      <a class="mkt-btn mkt-btn--ghost" href="https://wa.me/919866607766?text=Hi%20Harsh%2C%20I%20saw%20Gruha%27s%20See%20it%20in%20your%20room%20and%20would%20like%20to%20know%20more%20for%20my%20brand." rel="noopener">WhatsApp Harsh</a>
+    </div>
   </div>
 </section>
 
@@ -761,5 +804,6 @@
   });
 })();
 </script>
+<a class="wa-float" href="https://wa.me/919866607766?text=Hi%20Harsh%2C%20I%20saw%20Gruha%27s%20See%20it%20in%20your%20room%20and%20would%20like%20to%20know%20more%20for%20my%20brand." rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg><span>WhatsApp us</span></a>
 </body>
 </html>
