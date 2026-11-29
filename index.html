@@ -125,6 +125,28 @@
   .wa-float:hover { background: #18663f; }
   .wa-float svg { width: 18px; height: 18px; flex: 0 0 auto; }
   @media (max-width: 520px) { .wa-float span { display: none; } .wa-float { padding: 13px; } }
+  .stage3__pic[data-stage="0"] { z-index: 2; opacity: 1 !important; transition: none; }
+  .stage3__pic[data-stage="1"] { z-index: 1; opacity: 1 !important; }
+  .stage3__frame { touch-action: pan-y; cursor: ew-resize; }
+  .stage3__split { position: absolute; top: 0; bottom: 0; left: var(--x, 100%); z-index: 4; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.12); pointer-events: none; }
+  .stage3__knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 38px; height: 38px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; font-size: 13px; font-weight: 700; letter-spacing: -1px; box-shadow: var(--shadow-md); }
+  .stage3__tag-r { position: absolute; top: var(--sp-4); right: var(--sp-4); z-index: 3; font-size: 12px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 78%, transparent); color: var(--on-ink); }
+  .stage3__chips { position: absolute; left: var(--sp-4); bottom: var(--sp-4); z-index: 3; display: flex; gap: 6px; flex-wrap: wrap; }
+  .stage3__chips span { font-size: 11.5px; font-weight: 500; padding: 5px 10px; border-radius: 999px; background: color-mix(in srgb, #fff 90%, transparent); color: var(--ink); box-shadow: var(--shadow-sm); }
+  .stage3__quote { left: auto !important; right: var(--sp-4, 16px); bottom: calc(var(--sp-4) + 34px); }
+  @media (max-width: 600px) { .stage3__quote { display: none !important; } .stage3__chips { display: none; } .stage3__quote { bottom: var(--sp-3) !important; } .stage3__tag-r { top: var(--sp-3); right: var(--sp-3); font-size: 11px; } }
+  .mkt-est { font-variant-numeric: tabular-nums; }
+  .mkt-est__head { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
+  .mkt-est__row { display: grid; grid-template-columns: 56px minmax(0,1fr) auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+  .mkt-est__row img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; background: var(--sand-2); border: 1px solid var(--line); }
+  .mkt-est__name { font-size: 15px; color: var(--ink); line-height: 1.3; }
+  .mkt-est__meta { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .mkt-est__meta b { color: var(--ink); font-weight: 600; }
+  .mkt-est__price { font-size: 15.5px; color: var(--ink); }
+  .mkt-est__note { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+  .mkt-est__acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .mkt-est__acts span { font-size: 12.5px; font-weight: 600; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); }
+  .mkt-est__acts span.wa { background: #1f7a4d; border-color: #1f7a4d; color: #fff; }
 </style>
 <script type="application/ld+json">
 [
@@ -341,6 +363,9 @@
             <img width="1376" height="768" class="stage3__img" src="/media/renders/hero_after.jpg" alt="The same bedroom with a floor mirror from the catalogue standing against the right wall at its real size" loading="lazy" decoding="async" aria-hidden="true">
           </picture>
           <span class="stage3__badge"><span class="stage3__badge-n">1</span><span id="stageLabel">Their room</span></span>
+          <span class="stage3__tag-r" aria-hidden="true">Your product in it</span>
+          <div class="stage3__split" id="stageSplit" aria-hidden="true"><span class="stage3__knob">‹ ›</span></div>
+          <div class="stage3__chips" aria-hidden="true"><span>About a minute</span><span>From one phone photo</span></div>
           <div class="stage3__quote" id="stageQuote" aria-hidden="true" hidden>
             <div class="stage3__quote-h">Itemised quote · in ₹</div>
             <div class="stage3__row"><span>Versailles floor mirror</span><span>₹24,140</span></div>
@@ -348,8 +373,8 @@
           </div>
         </div>
         <div class="stage3__control">
-          <input class="stage3__range" type="range" min="0" max="1" step="1" value="0" id="stageRange"
-                 aria-label="Step through the two states: their room, then their room with your product in it">
+          <input class="stage3__range" type="range" min="0" max="100" step="1" value="100" id="stageRange"
+                 aria-label="Drag to compare their room with your product in it">
           <div class="stage3__steps">
             <button type="button" class="stage3__step is-active" data-go="0"><span class="stage3__step-n">1</span><span class="stage3__step-l">Their room</span></button>
             <button type="button" class="stage3__step" data-go="1"><span class="stage3__step-n">2</span><span class="stage3__step-l">Your product in it</span></button>
@@ -526,21 +551,26 @@
         buy-link and orders the exact piece they saw in their room.
       </p>
     </div>
-    <div class="mkt-quote__panel" aria-label="Example itemised quote">
-      <div class="mkt-receipt__h">Your quote · staged living room</div>
-      <div class="mkt-qitem">
-        <div><div class="mkt-qitem__name">Versailles floor mirror</div><span class="mkt-qitem__meta">Buy-link included</span></div>
-        <div class="mkt-qitem__price">₹24,140</div>
+    <div class="mkt-quote__panel mkt-est" aria-label="Example itemised estimate">
+      <div class="mkt-est__head"><span>Estimate · staged living room</span><span>3 items</span></div>
+      <div class="mkt-est__row">
+        <img src="https://cdn.shopify.com/s/files/1/0962/2574/files/JHN13_12__converted.webp?v=1791007584&width=160" alt="" width="56" height="56" loading="lazy">
+        <div><div class="mkt-est__name">Versailles floor mirror</div><div class="mkt-est__meta">Qty 1 · <b>Buy ↗</b> opens your product page</div></div>
+        <div class="mkt-est__price">₹24,140</div>
       </div>
-      <div class="mkt-qitem">
-        <div><div class="mkt-qitem__name">&lsquo;Cromwell&rsquo; spruce cabinet</div><span class="mkt-qitem__meta">Buy-link included</span></div>
-        <div class="mkt-qitem__price">₹19,680</div>
+      <div class="mkt-est__row">
+        <img src="https://cdn.shopify.com/s/files/1/0962/2574/files/Untitled-5_b1568356-2a7d-4d9f-a116-0e36dd3a5443.jpg?v=1745992907&width=160" alt="" width="56" height="56" loading="lazy">
+        <div><div class="mkt-est__name">&lsquo;Cromwell&rsquo; spruce cabinet</div><div class="mkt-est__meta">Qty 1 · <b>Buy ↗</b> opens your product page</div></div>
+        <div class="mkt-est__price">₹19,680</div>
       </div>
-      <div class="mkt-qitem">
-        <div><div class="mkt-qitem__name">Blue chinoiserie fruit bowl</div><span class="mkt-qitem__meta">Buy-link included</span></div>
-        <div class="mkt-qitem__price">₹4,480</div>
+      <div class="mkt-est__row">
+        <img src="https://cdn.shopify.com/s/files/1/0962/2574/files/Blue-and-WhiteBowlwithTropicalFruits_1__converted.webp?v=1791636897&width=160" alt="" width="56" height="56" loading="lazy">
+        <div><div class="mkt-est__name">Blue chinoiserie fruit bowl</div><div class="mkt-est__meta">Qty 1 · <b>Buy ↗</b> opens your product page</div></div>
+        <div class="mkt-est__price">₹4,480</div>
       </div>
-      <div class="mkt-qtotal"><span class="lab">Total</span><span class="val">₹48,300</span></div>
+      <div class="mkt-qtotal"><span class="lab">Room total</span><span class="val">₹48,300</span></div>
+      <p class="mkt-est__note">Prices as listed on the brand&rsquo;s own website, GST included. Example from the demo catalogue.</p>
+      <div class="mkt-est__acts" aria-hidden="true"><span>Buy now</span><span class="wa">Share on WhatsApp</span><span>Download</span></div>
     </div>
   </div>
 </section>
@@ -578,7 +608,7 @@
     </div>
     <p class="mkt-works">Works with: Shopify (app) · WooCommerce · any website (one script tag) · WhatsApp for your sales team · <a href="/studio/">Studio for showrooms</a></p>
     <div class="mkt-founder">
-      <p><b>Who&rsquo;s behind Gruha.</b> Harsh Garg, in Hyderabad. You talk to the person who builds it, and every brand is set up and tested by hand before going live. <a href="/about/">About Gruha</a></p>
+      <p><b>Who&rsquo;s behind Gruha.</b> Harsh Garg, in Hyderabad. You talk to the person who builds it, and every brand is set up and tested by hand before going live. Message a link to your store and we&rsquo;ll tell you what setup would take for your catalogue. <a href="/about/">About Gruha</a></p>
       <a class="mkt-btn mkt-btn--ghost" href="https://wa.me/919866607766?text=Hi%20Harsh%2C%20I%20saw%20Gruha%27s%20See%20it%20in%20your%20room%20and%20would%20like%20to%20know%20more%20for%20my%20brand." rel="noopener">WhatsApp Harsh</a>
     </div>
   </div>
@@ -691,45 +721,46 @@
 // takes control, pause when off-screen, and respect prefers-reduced-motion.
 (function () {
   var root = document.getElementById('stage'); if (!root) return;
-  var pics = root.querySelectorAll('.stage3__pic');
+  var frame = root.querySelector('.stage3__frame');
+  var before = root.querySelector('.stage3__pic[data-stage="0"]');
+  var afterImg = root.querySelector('.stage3__pic[data-stage="1"] img');
   var steps = root.querySelectorAll('.stage3__step');
   var range = document.getElementById('stageRange');
   var label = document.getElementById('stageLabel');
   var badgeN = root.querySelector('.stage3__badge-n');
   var quote = document.getElementById('stageQuote');
-  var LABELS = ['Their room', 'Your product in it'];
-  var stage = 0, took = false, inView = true;
-
-  function paint(i) {
-    stage = i;
-    for (var p = 0; p < pics.length; p++) {
-      var on = Number(pics[p].dataset.stage) === i;
-      pics[p].style.opacity = on ? 1 : 0;
-      pics[p].querySelector('img').setAttribute('aria-hidden', String(!on));
-    }
+  var took = false;
+  function paint(x) {
+    x = Math.max(0, Math.min(100, x));
+    before.style.clipPath = 'inset(0 ' + (100 - x) + '% 0 0)';
+    frame.style.setProperty('--x', x + '%');
+    range.value = Math.round(x);
+    var after = x < 50;
     for (var b = 0; b < steps.length; b++) {
-      var act = Number(steps[b].dataset.go) === i;
-      steps[b].classList.toggle('is-active', act);
-      steps[b].setAttribute('aria-pressed', String(act));
+      var act = (Number(steps[b].dataset.go) === 1) === after;
+      steps[b].classList.toggle('is-active', act); steps[b].setAttribute('aria-pressed', String(act));
     }
-    range.value = i; label.textContent = LABELS[i]; badgeN.textContent = i + 1;
-    // The quote belongs to the rendered state — it is what the plugin returns with the image.
-    if (i > 0) quote.removeAttribute('hidden'); else quote.setAttribute('hidden', '');
+    afterImg.setAttribute('aria-hidden', String(x > 99));
+    if (x < 70) quote.removeAttribute('hidden'); else quote.setAttribute('hidden', '');
   }
-  function take(i) { took = true; paint(i); }
+  function take(x) { took = true; paint(x); }
   for (var b = 0; b < steps.length; b++) {
-    (function (el) { el.addEventListener('click', function () { take(Number(el.dataset.go)); }); })(steps[b]);
+    (function (el) { el.addEventListener('click', function () { take(Number(el.dataset.go) === 1 ? 0 : 100); }); })(steps[b]);
   }
   range.addEventListener('input', function () { take(Number(range.value)); });
-
+  var dragging = false;
+  function fromEvent(e) { var r = frame.getBoundingClientRect(); return ((e.clientX - r.left) / r.width) * 100; }
+  frame.addEventListener('pointerdown', function (e) { dragging = true; frame.setPointerCapture && frame.setPointerCapture(e.pointerId); take(fromEvent(e)); });
+  frame.addEventListener('pointermove', function (e) { if (dragging) take(fromEvent(e)); });
+  frame.addEventListener('pointerup', function () { dragging = false; });
+  frame.addEventListener('pointercancel', function () { dragging = false; });
+  paint(100);
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduce) {
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (e) { inView = e[0].isIntersecting; }, { threshold: 0.3 }).observe(root);
-    }
-    setInterval(function () { if (!took && inView) paint((stage + 1) % LABELS.length); }, 3200);
-  }
-  paint(0);
+  if (reduce) { paint(45); return; }
+  // One slow sweep so a visitor sees what dragging does, then it waits for them.
+  var t0 = null;
+  function sweep(t) { if (took) return; if (t0 === null) t0 = t; var k = Math.min(1, (t - t0) / 1800); paint(100 - 55 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(sweep); }
+  setTimeout(function () { if (!took) requestAnimationFrame(sweep); }, 900);
 })();
 
 // AL4 — the centred play button. The native control bar's play sits bottom-left, which is a

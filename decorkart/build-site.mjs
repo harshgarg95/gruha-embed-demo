@@ -140,6 +140,19 @@ const cards = products.map((p) => `
         <div class="cta">Open to <b>see it in your room</b></div>
       </a>`).join('')
 
+// 29 Nov 2026: 'No photo handy?' strip -- two real before/after pairs already on the home page,
+// so a visitor sees the result before uploading. No render, no spend.
+const SAMPLE = `<div class="sample">
+  <div class="sample__h"><b>No photo handy?</b> Here is what it does with a real room photo, before you try your own.</div>
+  <div class="sample__row">
+    <figure><img src="/media/renders/g_mirror_before.jpg" alt="A bedroom photographed on a phone" loading="lazy"><figcaption>Their photo</figcaption></figure>
+    <figure><img src="/media/renders/g_mirror_after.jpg" alt="The same bedroom with the Versailles floor mirror standing against the wall" loading="lazy"><figcaption>With the <a href="/demo/p/the-versailles-distressed-baroque-floor-mirror">Versailles floor mirror</a></figcaption></figure>
+    <figure><img src="/media/renders/g_look_before.jpg" alt="A second bedroom photographed on a phone" loading="lazy"><figcaption>Their photo</figcaption></figure>
+    <figure><img src="/media/renders/g_look_after.jpg" alt="The same bedroom with four pieces from the catalogue placed in it" loading="lazy"><figcaption>Four pieces in one room</figcaption></figure>
+  </div>
+</div>
+<style>.sample{max-width:1180px;margin:18px auto 6px;padding:0 20px}.sample__h{font-size:14.5px;color:#4a5351;margin-bottom:10px}.sample__row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:760px){.sample__row{grid-template-columns:repeat(2,minmax(0,1fr))}}.sample figure{margin:0}.sample img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block;border:1px solid #e3e3e0}.sample figcaption{font-size:12.5px;color:#666;margin-top:5px}.sample a{color:inherit}</style>`
+
 writeFileSync(new URL('./index.html', here), `${head(
   `${TITLE} — See it in your room (Gruha demo)`,
   'Pick any piece, upload a photo of your room, and see it staged in your own space — with the price and a buy link.',
@@ -151,6 +164,7 @@ ${BAR}
      with the price and a link to buy. ${products.length} real products from ${SOURCE}.</p>
   ${INTRO ? `<p style="margin-top:12px">${INTRO}</p>` : ''}
 </div>
+${process.env.SITE_SAMPLE === '0' ? '' : SAMPLE}
 <div class="wrap">
   <div class="grid">${cards}
   </div>

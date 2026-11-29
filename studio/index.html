@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="Gruha">
 <meta property="og:title" content="Gruha Studio: for your showroom">
 <meta property="og:description" content="Gruha Studio lets your showroom team show a customer your furniture in a photo of their own room, with an itemised ₹ quote to print or send. For furniture and décor showrooms in India.">
-<meta property="og:image" content="https://room.gruhalabs.com/media/walkthrough-poster.jpg">
+<meta property="og:image" content="https://room.gruhalabs.com/media/studio/step-3-styled.jpg">
 <meta property="og:url" content="https://room.gruhalabs.com/studio/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -61,6 +61,12 @@
   .wa-float:hover { background: #18663f; }
   .wa-float svg { width: 18px; height: 18px; flex: 0 0 auto; }
   @media (max-width: 520px) { .wa-float span { display: none; } .wa-float { padding: 13px; } }
+  .g-trio { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin: var(--sp-5) 0; }
+  @media (max-width: 640px) { .g-trio { grid-template-columns: 1fr; } }
+  .g-trio figure, .g-pair figure { margin: 0; }
+  .g-trio img, .g-pair img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); }
+  .g-trio figcaption, .g-pair figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .g-pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin: var(--sp-4) 0 var(--sp-5); }
 </style>
 </head>
 <body class="mkt">
@@ -87,6 +93,21 @@
       <li><div><b>The room comes back with your pieces in it</b> in about a minute, on the showroom tablet or laptop. <em>Plain</em> places your pieces and leaves the room as it is; <em>Styled</em> fills an empty room around them.</div></li>
       <li><div><b>An itemised ₹ quote for exactly what&rsquo;s in the picture</b>, to print, save as a PDF, or send to the customer and their family on WhatsApp.</div></li>
     </ol>
+    <div class="g-trio">
+      <figure><img src="/media/studio/step-1-room.jpg" width="1200" height="896" loading="lazy" alt="An empty bedroom with a tiled floor, a window and a wooden door, as the customer photographed it"><figcaption>1 · Their room, as photographed</figcaption></figure>
+      <figure><img src="/media/studio/step-2-plain.jpg" width="1200" height="896" loading="lazy" alt="The same bedroom with a cane bed, a bedside table and a pendant lamp placed in it"><figcaption>2 · Plain: your pieces placed</figcaption></figure>
+      <figure><img src="/media/studio/step-3-styled.jpg" width="1200" height="896" loading="lazy" alt="The same bedroom styled around the bed with curtains, a rug, cushions, framed prints and a plant"><figcaption>3 · Styled: the room filled around them</figcaption></figure>
+    </div>
+    <p style="font-size:13.5px;color:var(--muted)">Real Studio renders from a sample catalogue. Each step is the same customer photo.</p>
+    <h2>More rooms from Studio</h2>
+    <div class="g-pair">
+      <figure><img src="/media/studio/living-before.jpg" width="1200" height="900" loading="lazy" alt="An empty living room with a glossy tiled floor and a balcony door"><figcaption>Their living room</figcaption></figure>
+      <figure><img src="/media/studio/living-after.jpg" width="1200" height="896" loading="lazy" alt="The same living room with a grey sofa, a jute rug, a round marble coffee table, framed art and plants"><figcaption>With a sofa, rug and coffee table</figcaption></figure>
+    </div>
+    <div class="g-pair">
+      <figure><img src="/media/studio/bedroom-before.jpg" width="1200" height="900" loading="lazy" alt="An empty bedroom with a window and a wooden door"><figcaption>Their bedroom</figcaption></figure>
+      <figure><img src="/media/studio/bedroom-after.jpg" width="1200" height="896" loading="lazy" alt="The same bedroom with a cane bed, a bedside table, a rattan pendant, a rug and curtains"><figcaption>With a bed, bedside table and lighting</figcaption></figure>
+    </div>
     <h2>What your team gets</h2>
     <ul>
       <li><b>Their own logins</b>, working only on your catalogue.</li>
