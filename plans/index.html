@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Discovery pack, 8 Nov: `noindex` removed so the pricing page can be found and quoted. -->
-<title>Pricing — Gruha, See it in your room for furniture &amp; décor brands</title>
+<title>Pricing — Gruha AI room visualiser for furniture &amp; décor brands</title>
 <meta name="description" content="Gruha pricing: from ₹4,999 a month for a See it in your room button on your product pages. 80 credits a render, failed renders free. Prices exclude GST.">
 <link rel="canonical" href="https://room.gruhalabs.com/plans/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -106,6 +105,10 @@ a{color:var(--accent-ink)}
 .cta a{text-decoration:underline;text-underline-offset:3px}
 .foot{margin-top:34px;font-size:12.5px;color:var(--ink-faint);max-width:68ch}
 .cur{display:inline-flex;gap:0;border:1px solid currentColor;border-radius:999px;overflow:hidden;margin:0 0 18px;opacity:.85}.cur button{font:inherit;font-size:13px;padding:6px 14px;border:0;background:transparent;color:inherit;cursor:pointer}.cur button[aria-pressed="true"]{background:currentColor}.cur button[aria-pressed="true"]{color:#fff;background:#1f2d2b}
+  .pp { margin-top: 8px; font-size: 13px; color: var(--ink-faint, #777); font-variant-numeric: tabular-nums; }
+  .safe { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
+  .safe div { border: 1px solid var(--line, #ddd); border-radius: 12px; padding: 14px 16px; font-size: 15px; }
+  .safe b { display: block; margin-bottom: 4px; }
 </style>
 </head>
 <body>
@@ -129,8 +132,6 @@ a{color:var(--accent-ink)}
   <div class="flow">
     <div><b>They tap</b>On your product page</div>
     <div><b>They send a photo</b>Camera or gallery</div>
-    <!-- Was "About 25 seconds". Measured median on the live pipeline is 67.5s (n=17, >=26 Oct),
-         so 25s was a promise the product does not keep. Matches the widget's own copy. -->
     <div><b>They see it placed</b>About a minute</div>
   </div>
 
@@ -166,30 +167,35 @@ a{color:var(--accent-ink)}
         <div class="amt" data-inr="₹4,999" data-usd="$59">₹4,999</div>
         <div class="per">per month</div>
         <div class="inc"><b>4,800 credits</b>60 renders</div>
+        <div class="pp" data-inr="₹83 a render" data-usd="$0.98 a render">₹83 a render</div>
       </div>
       <div class="plan on">
         <div class="nm">Growth</div>
         <div class="amt" data-inr="₹9,999" data-usd="$119">₹9,999</div>
         <div class="per">per month</div>
         <div class="inc"><b>10,400 credits</b>130 renders</div>
+        <div class="pp" data-inr="₹77 a render" data-usd="$0.92 a render">₹77 a render</div>
       </div>
       <div class="plan">
         <div class="nm">Scale</div>
         <div class="amt" data-inr="₹24,999" data-usd="$279">₹24,999</div>
         <div class="per">per month</div>
         <div class="inc"><b>28,000 credits</b>350 renders</div>
+        <div class="pp" data-inr="₹71 a render" data-usd="$0.80 a render">₹71 a render</div>
       </div>
       <div class="plan">
         <div class="nm">Pro</div>
         <div class="amt" data-inr="₹49,999" data-usd="$549">₹49,999</div>
         <div class="per">per month</div>
         <div class="inc"><b>60,000 credits</b>750 renders</div>
+        <div class="pp" data-inr="₹67 a render" data-usd="$0.73 a render">₹67 a render</div>
       </div>
       <div class="plan">
         <div class="nm">White-label</div>
         <div class="amt" data-inr="₹17,999" data-usd="$199">₹17,999</div>
         <div class="per">per month</div>
         <div class="inc"><b>10,400 credits</b>130 renders, no Gruha badge</div>
+        <div class="pp" data-inr="₹138 a render" data-usd="$1.53 a render">₹138 a render</div>
       </div>
     </div>
 
@@ -202,6 +208,17 @@ a{color:var(--accent-ink)}
 
     <p class="small" data-show="inr">Not sure which to pick? Start on Starter — you can change plan or top up from the dashboard at any time. Top-ups are prepaid packs: <b>₹2,000 buys 1,600 credits</b> (20 renders), ₹5,000 buys 4,000 (50) and ₹10,000 buys 8,000 (100). They never expire and are only used once the monthly credits run out. If you're regularly topping up, the next plan works out cheaper. Monthly credits do not carry over. Cancel any time. Prices exclude GST.</p>
     <p class="small" data-show="usd" hidden>Outside India: the same plans and renders, billed in US dollars. Top-ups: <b>$25 buys 20 renders</b>, $60 buys 50 and $110 buys 100. They never expire and are only used once the monthly credits run out. Shopify stores can pay through their Shopify bill. Cancel any time.</p>
+  </section>
+
+  <section>
+    <h2>Can a shopper run up my bill?</h2>
+    <p>No. You pay for your plan and any top-ups you choose, nothing else.</p>
+    <div class="safe">
+      <div><b>Stops at your credits</b>When your monthly credits and top-ups are used, previews pause. There is no overage charge.</div>
+      <div><b>Only successful renders count</b>If a render fails, its credits go straight back.</div>
+      <div><b>Limits per shopper</b>Each device and each network gets a small number of previews a day, so one visitor can&rsquo;t drain your credits.</div>
+      <div><b>Only on your site</b>Your key works on your own domains, so the button can&rsquo;t be copied onto another site.</div>
+    </div>
   </section>
 
   <section>
@@ -219,7 +236,7 @@ a{color:var(--accent-ink)}
       <div>Products placed automatically &mdash; no dragging or resizing</div>
       <div>Rendered into your shopper&rsquo;s own photo, not a studio backdrop</div>
       <div>Runs on your existing catalogue photos — no 3D models</div>
-      <div>Renders kept 90 days, yours to reuse in your marketing</div>
+      <div>Renders kept 90 days in your dashboard, then deleted. Shoppers&rsquo; room photos are never used for marketing</div>
       <div>Consent taken before any photo is sent, never pre-ticked</div>
       <div>Photos deleted after 90 days</div>
       <div>Abuse limits, so one visitor can&rsquo;t drain your credits</div>
@@ -231,7 +248,7 @@ a{color:var(--accent-ink)}
     <h2>Try it on your own room</h2>
     <p>The live demo takes a photo of your own room: <a href="/">room.gruhalabs.com</a></p>
     <p>Harsh Garg · <a href="mailto:hello@gruhalabs.com">hello@gruhalabs.com</a><br>
-    <span style="color:var(--ink-faint);font-size:14px">Gruha · Hyderabad</span></p>
+    <span style="color:var(--ink-faint);font-size:14px">Gruha · Hyderabad · <a href="/security/">Security &amp; data</a> · <a href="/how-we-measure/">How we measure</a> · <a href="/about/">About</a></span></p>
   </div>
 
   <p class="foot">Each render is generated from your catalogue photograph and the shopper's room photograph. Results vary with the room; we test on your products before anything goes live.</p>

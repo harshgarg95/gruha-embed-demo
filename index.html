@@ -3,12 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gruha — See it in your room, for furniture &amp; décor brands</title>
+<title>Gruha — AI room visualiser for furniture &amp; décor brands | See it in your room</title>
 <meta name="description" content="Shoppers see your product in a photo of their own room, at its real size, with an itemised price in ₹. No 3D models. Works on Shopify and any website.">
 <meta name="p:domain_verify" content="9de234faaff2cfbd7c77fa6978eb8dc9"/>
-<!-- Discovery pack, 8 Nov: `noindex` removed. It kept this page out of Google and Bing, and
-     ChatGPT search reads Bing's index, so nothing else in this pack could reach anyone with it
-     in place. The demo storefronts keep theirs: they carry other brands' catalogues. -->
 <link rel="canonical" href="https://room.gruhalabs.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -27,89 +24,52 @@
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=general-sans@400,500,600&display=swap">
 <link rel="stylesheet" href="/media/marketing.css">
 <style>
-  /* Page-local only. Everything structural comes from marketing.css so this page and the Studio
-     page stay one design, not two that drift. */
+  
   html, body { margin: 0; padding: 0; }
-  /* The hero media is now the stage3 stepper alone, which is what marketing.css's
-     `.mkt-hero__media > .stage3 { height:100%; min-height:540px }` rule expects — so the
-     flex-direction override the old video+caption pair needed is gone with it. */
+  
   .mkt-video__el { width: 100%; height: 100%; display: block; border: 0; background: #111; object-fit: cover; }
-  /* The Studio's stage3 frame is near-square because its hero renders are. Ours are 16:9
-     landscape, and object-fit:cover was cropping the sides — which cut the floor mirror off the
-     right wall, i.e. the one thing the frame exists to show.
-     Two rules are needed, not one: marketing.css pins .stage3 to min-height 540px above 941px
-     and gives the frame `flex: 1 1 auto`, so the frame stretched to fill and aspect-ratio was
-     ignored. Release the height, then let the ratio hold the shape. */
+  
   .stage3__frame { aspect-ratio: 16 / 9; min-height: 0; flex: 0 0 auto; }
   @media (min-width: 941px) { .mkt-hero__media > .stage3 { height: auto; min-height: 0; } }
-  /* The Studio parks the quote card bottom-RIGHT, which is empty floor in its hero. In ours the
-     product IS on the right wall, so the card was covering the mirror it is meant to price. */
+  
   .stage3__quote { right: auto; left: var(--sp-4, 16px); }
-  /* marketing.css reveals .mkt-gcard__before on :hover / :focus-visible only. A <figure> is not
-     focusable and a phone has no hover, so on mobile the "before" would never appear at all.
-     Show it outright wherever hover is unavailable. */
+  
   @media (hover: none) { .mkt-gcard__before { opacity: 1; transform: none; } }
 
-  /* AL2 — the gallery card is 3/2 in the Studio because its renders are. Ours are 16:9, so
-     object-fit:cover was eating the sides, which is where the floor mirror stands. */
+  
   .mkt-gcard { aspect-ratio: 16 / 9; }
-  /* the multi-product card is the gallery's point, not a fifth of five: full width, and no
-     empty cell left beside it */
+  
   .mkt-gcard--wide { grid-column: 1 / -1; }
 
-  /* AL2 — the stepper. The two step buttons were auto-width, so they were unequal and narrower
-     than the image above them. Equal columns, spanning exactly the frame's width, text on one
-     line. */
+  
   .stage3__steps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
   .stage3__step { width: 100%; justify-content: flex-start; white-space: nowrap; }
   .stage3__step-l { white-space: nowrap; }
   .stage3__control { width: 100%; }
 
-  /* AL2 — a standalone .mkt-sectlead is 58ch anchored left, so text-align:center centred the
-     text inside a left-hung block and read as off-centre. */
+  
   .mkt-lead--center { margin-left: auto; margin-right: auto; text-align: center; }
 
-  /* .mkt-lightbox sets display:grid, which beats the `hidden` attribute's display:none — so the
-     overlay was open on page load. Same shape as the quote card earlier: a shared class with an
-     explicit display wins over `hidden` unless you say otherwise. */
+  
   .mkt-lightbox[hidden] { display: none !important; }
-  /* the caption sat on one line with the toggle and clipped off the right edge on narrow
-     viewports; let the row wrap instead. */
+  
   .mkt-lightbox__toggle { flex-wrap: wrap; }
-  /* AL3 — the CTA fine print, two separate faults.
-     COLOUR: marketing.css has no base `a` rule at all, so this link fell back to the browser's
-     default blue (#0000EE) sitting on a near-black band — unreadable, and the only thing on the
-     page still wearing a default style.
-     ONE LINE: `.mkt-cta p` is max-width:44ch, which at this 13px size is about 277px, so a
-     65-character sentence broke in two. The override has to carry the type selector too --
-     `.mkt-cta p` is (0,1,1) and a lone `.mkt-cta__fine` is (0,1,0), so the first attempt lost on
-     specificity and the width never released. Measured, not assumed: counted with Range rects,
-     because getClientRects() on a block <p> returns one rect no matter how many lines it has. */
+  
   .mkt-cta p.mkt-cta__fine { max-width: none; }
-  /* The colour half is NOT a CTA problem, it is a missing base rule, and the footer's "What it
-     can and can't do" proved it by sitting there in the same browser blue. Patching the two
-     known links one at a time is how the third one gets missed. Prose links -- any unclassed
-     link inside a <p> or <li>, which is where prose links live and where the nav's never are --
-     take the colour of the text around them on any band, and are marked by an underline. */
+  
   .mkt p a:not([class]), .mkt li a:not([class]) {
     color: inherit; text-decoration: underline; text-underline-offset: 3px;
     text-decoration-color: color-mix(in srgb, currentColor 42%, transparent); }
   .mkt p a:not([class]):hover, .mkt p a:not([class]):focus-visible,
   .mkt li a:not([class]):hover { text-decoration-color: currentColor; }
-  /* The CTA band's fine print is grey-on-black; its link should be the brighter on-ink white,
-     not inherit the grey. */
+  
   .mkt-cta p.mkt-cta__fine a { color: var(--on-ink); }
 
-  /* AL3 — the gallery label is 20px because the Studio's cards are 580px wide. At phone width
-     the card is 270px, so three of the four labels wrapped to two lines AND ran to the card's
-     right edge with no gutter at all (measured: overflowRight 0). Smaller type, and a right
-     bound so a wrap happens inside the card rather than against its edge. */
+  
   @media (max-width: 720px) {
     .mkt-gcard__label { right: var(--sp-5); font-size: 15px; line-height: 1.3; }
   }
-  /* The native control bar puts play in the BOTTOM-LEFT corner, which is a small target in a
-     1080px-wide frame and not where anyone looks first. A centred button over the poster is the
-     obvious affordance; the native controls stay for scrubbing once it is running. */
+  
   .mkt-video__play { position: absolute; inset: 0; margin: auto; width: 96px; height: 96px;
     display: grid; place-items: center; border: 0; border-radius: 999px; cursor: pointer;
     background: color-mix(in srgb, #fffdf9 94%, transparent); color: var(--ink);
@@ -121,18 +81,14 @@
   .mkt-video__play[hidden] { display: none !important; }
   @media (max-width: 720px) { .mkt-video__play { width: 72px; height: 72px; } }
 
-  /* Discovery pack, 8 Nov — the FAQ. Built on the problem section's two-column grid and its
-     hairline list (.mkt-friction__item), so it reads as the same page, not an add-on. Plain
-     <details>, no script. The answers are mirrored word for word in the FAQPage JSON-LD at the
-     foot of <head>: Google drops FAQ markup that does not match the visible text, so an edit
-     here must be made there too. */
+  
   .mkt-faq { border-bottom: 1px solid var(--line); }
   .mkt-faq__item { border-top: 1px solid var(--line); }
   .mkt-faq__item > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between;
     align-items: baseline; gap: var(--sp-4); padding: var(--sp-5) 0;
     font-weight: 600; font-size: 17px; line-height: 1.4; color: var(--ink); }
   .mkt-faq__item > summary::-webkit-details-marker { display: none; }
-  /* a drawn plus, not a glyph: the font's '+' sat small and off the text's centre line */
+  
   .mkt-faq__item > summary::after { content: ''; flex: 0 0 auto; width: 14px; height: 14px; align-self: center;
     background: linear-gradient(currentColor, currentColor) center / 14px 1.5px no-repeat,
                 linear-gradient(currentColor, currentColor) center / 1.5px 14px no-repeat;
@@ -143,6 +99,14 @@
 
   .mkt-limits { border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; background: var(--paper); }
   @media (max-width: 760px) { .mkt-limits { padding: 18px; } }
+  .mkt-nav__mprice { display: none; }
+  @media (max-width: 780px) { .mkt-nav__links .mkt-nav__mprice { display: inline; color: var(--ink-2); text-decoration: none; font-size: 14.5px; font-weight: 500; } .mkt-nav__links { gap: 16px; } }
+  .mkt-dash { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.35fr); gap: clamp(24px,4vw,56px); align-items: center; }
+  @media (max-width: 900px) { .mkt-dash { grid-template-columns: 1fr; } }
+  .mkt-dash img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 18px 40px -24px rgba(0,0,0,.35); }
+  .mkt-dash ul { margin: 18px 0 0; padding-left: 18px; display: grid; gap: 8px; color: var(--ink-2); }
+  .mkt-dash .mkt-dash__links { margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .mkt-dash a.mkt-dash__text { color: var(--ink); }
 </style>
 <script type="application/ld+json">
 [
@@ -300,7 +264,7 @@
         "name": "What can’t it do?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "It’s a visualisation, not a photograph. A daylit indoor photo gives a much better result than a dim or outdoor one, and when a room has nowhere sensible for a large piece, it says so and asks for a better photo rather than inventing a spot. More on what it can and can’t do."
+          "text": "It’s a visualisation, not a photograph. A daylit indoor photo gives a much better result than a dim or outdoor one, and when a photo is dim, blurry or tight on space, it still makes the preview and adds a short note under it saying how a better photo would help. More on what it can and can’t do."
         }
       }
     ]
@@ -321,11 +285,9 @@
         <a href="#problem">Why it matters</a>
         <a href="#how">How it works</a>
         <a href="#gallery">Gallery</a>
-        <!-- /plans/ was live but linked from NOWHERE. A brand owner who was convinced had no way
-             to learn the price or reach anyone. It carries pricing, the onboarding steps, the
-             data-retention terms and the contact address. -->
         <a href="/plans/">Pricing</a>
       </div>
+      <a class="mkt-nav__mprice" href="/plans/">Pricing</a>
       <a class="mkt-btn mkt-btn--primary" href="/furniture/">Try the live demo</a>
     </div>
   </div>
@@ -334,7 +296,7 @@
 <header id="top" class="mkt-hero">
   <div class="mkt-wrap mkt-hero__grid">
     <div>
-      <p class="mkt-eyebrow">&ldquo;See it in your room&rdquo; · for furniture &amp; décor brands</p>
+      <p class="mkt-eyebrow">AI room visualiser · for furniture &amp; décor brands</p>
       <h1>See it in <span class="mkt-hero__accent">their</span> room. Buy it from your store.</h1>
       <p class="mkt-hero__sub">
         A customer photographs their living room. Your product appears in it — at its real size,
@@ -348,12 +310,6 @@
         Free to try · No login · Nothing edited in your theme
       </p>
     </div>
-    <!-- AL B: the hero was a phone video letterboxed in a landscape frame with a third of the
-         width empty. It now shows the OUTPUT in the first viewport, on the Studio's stage3
-         pattern: a real render with the itemised quote overlaid, and a stepper beneath.
-         Two states, not the Studio's three — the plugin genuinely has two (their room, their
-         room with your product in it). A third would mean inventing an image.
-         Both frames are the render Harsh approved on 30 Oct through the live /demo page. -->
     <div class="mkt-hero__media">
       <div class="stage3" id="stage">
         <div class="stage3__frame">
@@ -424,8 +380,6 @@
         shot cannot: their own room, with your piece in it.
       </p>
     </div>
-    <!-- AL A: this was a 2x2 with three cards and an empty grey cell, which reads as broken.
-         The fourth is modelled on the Studio's "A closing tool for sales & designers". -->
     <div class="mkt-outcomes">
       <article class="mkt-outcome"><div class="mkt-outcome__ic">↗</div><h3>Answers &ldquo;will it fit?&rdquo; on the product page</h3><p>The shopper sees the piece in a photo of their own room, right on your product page, without writing to support first.</p></article>
       <article class="mkt-outcome"><div class="mkt-outcome__ic">↔</div><h3>Shows real size before they pay</h3><p>The piece appears at its real size in their own room, before they reach checkout.</p></article>
@@ -439,8 +393,6 @@
   <div class="mkt-wrap">
     <div class="mkt-sect-head">
       <p class="mkt-eyebrow">How it works</p>
-      <!-- AL E: the nav label and the heading said different things. Same words now; the old
-           heading survives as the lead, where it reads as a subtitle rather than a contradiction. -->
       <h2 class="mkt-h2">How it works</h2>
       <p class="mkt-sectlead">One room, four steps — from your customer&rsquo;s phone photo to a priced room in about a minute.</p>
     </div>
@@ -483,14 +435,6 @@
         is staged twice and nothing is retouched.
       </p>
     </div>
-    <!-- AL C: one render per placement class, all verified before publishing.
-         The floor-standing-bowl renders and the mis-sized cabinet are deliberately NOT here.
-         AL3: fourth card added (3 cards left an empty cell in a 2-col grid). It is the entryway
-         console, the render that proves a swap does NOT inherit the old piece's footprint:
-         ~108 cm against a stated 106 cm, 28% narrower than the console it replaced. The two bar
-         cart renders were the other candidates and were REJECTED by eye -- r6's whole-frame diff
-         is 3.73% against a 4.4 noise floor (the cart was already in the room) and r5 is cut by
-         the frame edge. -->
     <div class="mkt-gallery__grid">
       <figure class="mkt-gcard" role="button" tabindex="0" data-g="bowl" aria-label="Enlarge: On a surface · bowl on a coffee table">
         <img width="1100" height="614" src="/media/renders/g_bowl_after.jpg" alt="A living room with a blue chinoiserie fruit bowl placed on the marble coffee table" loading="lazy" decoding="async">
@@ -516,14 +460,6 @@
         <span class="mkt-gcard__zoom" aria-hidden="true">⤢</span>
         <figcaption class="mkt-gcard__label">At its real size · entryway console</figcaption>
       </figure>
-      <!-- AL4: multiple products in ONE render, which is what "Your Look" actually does and what
-           none of the four single-product cards shows. It SPANS both columns: a fifth card in a
-           two-column grid would leave the empty cell the fourth card was added to fill.
-           Four Sirohi pieces staged into one bedroom in a single pass -- jute round mirror on the
-           wall, chevron planter by the window, Jamun basket at the foot of the bed, tealights on
-           the nightstand. The positions were measured by diffing this exact pair and checking
-           each crop against the product it was assumed to be (see spots.ts in the walkthrough
-           project); at full frame they are 1.45%, 1.35%, 1.01% and 0.30% of the picture. -->
       <figure class="mkt-gcard mkt-gcard--wide" role="button" tabindex="0" data-g="look" aria-label="Enlarge: Four pieces at once · one bedroom">
         <img width="1600" height="893" src="/media/renders/g_look_after.jpg" alt="A bedroom with four décor pieces added in one render: a jute round mirror on the wall, a chevron planter by the window, a woven basket at the foot of the bed and tealight holders on the nightstand" loading="lazy" decoding="async">
         <img width="1600" height="900" class="mkt-gcard__before" src="/media/renders/g_look_before.jpg" alt="The same bedroom before, without any of the four pieces" loading="lazy" decoding="async">
@@ -542,15 +478,6 @@
       <h2 class="mkt-h2">Watch the walkthrough</h2>
       <p class="mkt-sectlead">One product page, one room photo, one priced room — start to finish, in forty-five seconds.</p>
     </div>
-    <!-- AL B: moved out of the hero, where it was letterboxed and left a third of the frame empty.
-         2 Nov: now the v3 film. Two things had to change with it.
-         `muted` would have silenced a narrated film — v3 carries a Hume voice-over and a music
-         bed, and a silent play would have looked like the walkthrough had nothing to say. `loop`
-         went with it: looping a 46-second narrated piece restarts the voice mid-thought.
-         The file is VERSIONED in the src. The Supabase Storage upload earlier today returned 200
-         while the plain URL kept serving the old object, and a cached mp4 would fail the same
-         way — a new name cannot be served stale. walkthrough-1280.mp4 is ALSO overwritten with
-         the same film, so any link already sent out resolves to the new one. -->
     <div class="mkt-video__frame">
       <video id="wv" class="mkt-video__el" playsinline preload="none"
              poster="/media/walkthrough-poster.jpg" controls>
@@ -575,9 +502,6 @@
     </div>
     <div class="mkt-quote__panel" aria-label="Example itemised quote">
       <div class="mkt-receipt__h">Your quote · staged living room</div>
-      <!-- These are the REAL prices from the live demo catalogue, which is one click away on this
-           same page. Illustrative figures would be contradicted by /demo the moment anyone looked,
-           on a page whose whole claim is "real prices from your real catalogue". -->
       <div class="mkt-qitem">
         <div><div class="mkt-qitem__name">Versailles floor mirror</div><span class="mkt-qitem__meta">Buy-link included</span></div>
         <div class="mkt-qitem__price">₹24,140</div>
@@ -595,9 +519,27 @@
   </div>
 </section>
 
-<!-- Discovery pack, 8 Nov. Every answer restates something this site already says — the hero,
-     How it works, the CTA fine print, /plans/ and /honest-limits/ — and nothing else. No new
-     claims and no outcome numbers. Mirrored exactly in the FAQPage JSON-LD in <head>. -->
+<section id="dashboard" class="mkt-section">
+  <div class="mkt-wrap mkt-dash">
+    <div>
+      <p class="mkt-eyebrow">What you see as the brand</p>
+      <h2>Every preview, every buy tap, every order.</h2>
+      <p style="margin-top:14px;color:var(--ink-2)">Your dashboard shows how shoppers use the button on each product, and on Shopify, which orders came from shoppers who saw your product in their own room.</p>
+      <ul>
+        <li>Opened → chose a photo → saw it in their room → tapped Buy → shared on WhatsApp, per product</li>
+        <li>Orders and revenue from shoppers who saw a render, reported by your Shopify checkout</li>
+        <li>Renders used against your plan; failed renders shown and not billed</li>
+        <li>CSV export of everything</li>
+      </ul>
+      <div class="mkt-dash__links">
+        <a class="mkt-btn mkt-btn--primary" href="/dashboard.html?sample=1">Open the sample dashboard →</a>
+        <a class="mkt-dash__text" href="/how-we-measure/">How we measure</a>
+      </div>
+    </div>
+    <a href="/dashboard.html?sample=1" aria-label="Open the sample dashboard"><img src="/media/dashboard-sample.jpg" width="1920" height="1350" loading="lazy" alt="Sample Gruha dashboard: renders used, the shopper journey from opening the button to sharing on WhatsApp, a per-product table, and orders from shoppers who saw it in their room. Illustrative numbers."></a>
+  </div>
+</section>
+
 <section id="faq" class="mkt-section mkt-band" aria-labelledby="faq-h">
   <div class="mkt-wrap mkt-problem__grid">
     <div class="mkt-problem__intro">
@@ -644,7 +586,7 @@
       </details>
       <details class="mkt-faq__item">
         <summary>What can’t it do?</summary>
-        <p>It’s a visualisation, not a photograph. A daylit indoor photo gives a much better result than a dim or outdoor one, and when a room has nowhere sensible for a large piece, it says so and asks for a better photo rather than inventing a spot. More on <a href="/honest-limits/">what it can and can’t do</a>.</p>
+        <p>It’s a visualisation, not a photograph. A daylit indoor photo gives a much better result than a dim or outdoor one, and when a photo is dim, blurry or tight on space, it still makes the preview and adds a short note under it saying how a better photo would help. More on <a href="/honest-limits/">what it can and can’t do</a>.</p>
       </details>
     </div>
   </div>
@@ -655,8 +597,6 @@
     <h2>Try it on your own room.</h2>
     <p>Pick any piece, upload a photo of a room you know, and judge the result yourself.</p>
     <div><a class="mkt-btn mkt-btn--primary" href="/furniture/">Try the live demo →</a></div>
-    <!-- The page used to end here. Someone who was already convinced had no next step and no
-         address to write to — the only exit was the demo they had just been offered. -->
     <p class="mkt-cta__fine">Want it on your store? <a href="/plans/">Pricing and how we start</a> — or write to <a href="mailto:hello@gruhalabs.com">hello@gruhalabs.com</a>. Works on Shopify, WooCommerce or any site; it is one script tag and nothing in your theme is edited.</p>
     <p class="mkt-cta__fine">It&rsquo;s a visualisation, not a photograph — <a href="/honest-limits/">what it can and can&rsquo;t do</a>.</p>
   </div>
@@ -668,13 +608,15 @@
       <a class="mkt-brand" href="#top"><span class="mkt-brand__mark">G</span><span class="mkt-brand__name">Gruha</span></a>
       <p class="mkt-footer__meta" style="margin-top:12px">&ldquo;See it in your room&rdquo; for furniture &amp; décor brands · Made in India</p>
     </div>
-    <!-- AL D: the footer carried a link the header did not. One set, both places. -->
     <div class="mkt-footer__links">
       <a href="#problem">Why it matters</a>
       <a href="#how">How it works</a>
       <a href="#gallery">Gallery</a>
       <a href="/plans/">Pricing</a>
       <a href="/privacy.html">Privacy</a>
+      <a href="/security/">Security &amp; data</a>
+      <a href="/how-we-measure/">How we measure</a>
+      <a href="/about/">About</a>
     </div>
   </div>
   <div class="mkt-wrap" style="margin-top:22px">

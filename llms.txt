@@ -37,6 +37,15 @@ Several products can be placed in one room, with colour and fabric variants. Sho
 - [An alternative to AR for furniture websites in India](https://room.gruhalabs.com/guides/alternative-to-ar-for-furniture-websites/): what AR needs, what a photo-based render needs instead, and the trade-offs
 - [A "See it in your room" button for Shopify furniture stores](https://room.gruhalabs.com/guides/shopify-see-in-your-room-button/): switched on from the theme editor; one script tag on other sites
 
+- [Security & data](https://room.gruhalabs.com/security/): where photos are stored, for how long, who processes them, deletion on request
+- [How we measure](https://room.gruhalabs.com/how-we-measure/): what each dashboard number counts and what it does not prove
+- [About](https://room.gruhalabs.com/about/): who is behind Gruha
+- [Sample dashboard](https://room.gruhalabs.com/dashboard.html?sample=1): illustrative numbers
+
+## Spending safety
+
+Previews stop when a brand's credits are used; there is no overage. Failed renders are refunded. Each device and network gets a small daily allowance, and a brand's key only works on its own domains.
+
 A live demo is linked from the homepage.
 
 ## Honest limits
