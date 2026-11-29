@@ -40,6 +40,10 @@ Several products can be placed in one room, with colour and fabric variants. Sho
 - [Security & data](https://room.gruhalabs.com/security/): where photos are stored, for how long, who processes them, deletion on request
 - [How we measure](https://room.gruhalabs.com/how-we-measure/): what each dashboard number counts and what it does not prove
 - [About](https://room.gruhalabs.com/about/): who is behind Gruha
+- [Gruha Studio](https://room.gruhalabs.com/studio/): the showroom version, run by staff on a tablet or laptop, from ₹4,999 a month per showroom
+- [How to choose a see-it-in-your-room tool](https://room.gruhalabs.com/guides/choose-see-it-in-your-room-tool/): the four kinds of tool and 10 questions to ask any vendor
+
+Contact: hello@gruhalabs.com · WhatsApp +91 98666 07766
 - [Sample dashboard](https://room.gruhalabs.com/dashboard.html?sample=1): illustrative numbers
 
 ## Spending safety
