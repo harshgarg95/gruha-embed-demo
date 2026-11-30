@@ -96,6 +96,7 @@
     }, 50)
   }
   var wait = setInterval(function () {
+    if (!window.WT) { clearInterval(wait); return }   // shop listing page: pill only, no product panel
     var h = host()
     if (!h) return
     var root = h.__gruha.root, cb = root.querySelector('.g-consent-cb')
