@@ -25,8 +25,8 @@ SITE_DIR=demo SITE_PRODUCTS=demo/products.json \
   SITE_BASE=/demo/ \
   SITE_BRAND="THE DEMO STORE" \
   SITE_TITLE="The Demo Store" \
-  SITE_SOURCE="live Indian furniture and décor catalogues" \
-  SITE_NAV="Sofas,Furniture,Lighting,Décor,Mirrors" \
+  SITE_SOURCE="live Indian furniture, décor and home-textile catalogues" \
+  SITE_NAV="Sofas,Furniture,Lighting,Décor,Mirrors,Curtains,Bedding,Rugs" \
   node decorkart/build-site.mjs
 
 echo

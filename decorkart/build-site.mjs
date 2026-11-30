@@ -208,7 +208,7 @@ ${BAR}
       <div id="gslot" class="gslot"></div>
       ${p.dims ? `<div class="dims">Dimensions: ${esc(p.dims)}</div>` : ''}
       <p class="note">This is a demonstration storefront built by Gruha. “Add to cart” opens the real
-        product on ${SHOPHOST}.</p>
+        product on ${esc((() => { try { return new URL(p.buy_link).hostname.replace(/^www\./, '') } catch { return SHOPHOST } })())}.</p>
     </div>
   </div>
   <div class="foot">Powered by <b>Gruha</b> · <a href="${BASE}">back to all ${products.length} pieces</a></div>
@@ -221,7 +221,7 @@ ${BAR}
   data-product-image="${esc(p.image_url)}"
   data-product-buylink="${esc(p.buy_link)}"
   data-product-dims="${esc(p.dims || '')}"
-  data-product-class="${({'small-decor':'small','mid':'replaceable','large-floor':'largepiece'})[p.size] || 'largepiece'}"${variantAttr}
+  data-product-class="${({'small-decor':'small','mid':'replaceable','large-floor':'largepiece','textile':'textile'})[p.size] || 'largepiece'}"${variantAttr}
   data-mount="#gslot" data-label="See it in your room" data-currency="INR" async></script>
 </body></html>
 `)

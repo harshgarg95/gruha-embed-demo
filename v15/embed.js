@@ -354,6 +354,9 @@
     largepiece:  'Photograph the wall where you\'d put it — stand back far enough to see the floor meet the wall.',
     replaceable: 'Photograph the piece you\'d be replacing, with the room around it.',
     small:       'Photograph the table or shelf where it would sit.',
+    textile:     /curtain|drape|sheer/i.test(product.name) ? 'Photograph the window you\'d hang it at, with a bit of wall around it.'
+               : /bed\s*sheet|bedsheet|bedding|pillow|duvet|quilt/i.test(product.name) ? 'Photograph the bed you\'d dress, from the foot or the side.'
+               : 'Photograph the floor where it would lie, with the furniture around it.',
   }
   var askEl = $('.g-ask')
   if (askEl) {
