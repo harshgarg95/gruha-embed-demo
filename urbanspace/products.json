@@ -1,39 +1,75 @@
 [
  {
-  "buy_link": "https://urbanspacestore.in/products/linen-textured-metallic-gold-foil-sheer-curtains-pack-of-2-curtains-tara-buttercream",
+  "buy_link": "https://urbanspacestore.in/products/yellow-star-geometric-boho-cotton-curtain-for-living-room-1-piece",
   "category": "Curtains",
-  "dims": "2 panels, each 5 ft x 4 ft (152 cm x 122 cm)",
-  "handle": "linen-textured-metallic-gold-foil-sheer-curtains-pack-of-2-curtains-tara-buttercream",
-  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/1_f8792377-e2d7-44c5-a23e-9b2158e8d710.webp",
-  "name": "Linen Textured Gold Foil Sheer Curtains, Pack of 2 – Tara Buttercream",
-  "price_inr": 1371,
+  "dims": "1 panel, 5 ft x 4 ft (152 cm x 122 cm)",
+  "handle": "yellow-star-geometric-boho-cotton-curtain-for-living-room-1-piece",
+  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/1_f7f8b85a-ba97-4e1e-9bef-58e247d5401d.webp",
+  "name": "Premium 100% Cotton Curtain, Pack of 1 – Yellow Star",
+  "price_inr": 699,
   "rank": 1,
   "size": "textile",
-  "slot": "curtain — sheer, light through"
+  "slot": "curtain — #1 seller, bold"
  },
  {
-  "buy_link": "https://urbanspacestore.in/products/100-blackout-curtains-for-door-and-window-pack-of-2-moroccan-blue",
+  "buy_link": "https://urbanspacestore.in/products/100-cotton-curtains-for-living-room-bedroom-curtains-pack-of-2-curtains-palm-lagoon-green",
   "category": "Curtains",
   "dims": "2 panels, each 5 ft x 4 ft (152 cm x 122 cm)",
-  "handle": "100-blackout-curtains-for-door-and-window-pack-of-2-moroccan-blue",
-  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/1_4f2ec884-3796-448f-ab17-12408cdebe9c.jpg",
-  "name": "100% Blackout Curtains, Pack of 2 – Moroccan Blue",
-  "price_inr": 1273,
+  "handle": "100-cotton-curtains-for-living-room-bedroom-curtains-pack-of-2-curtains-palm-lagoon-green",
+  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/1_3_2ac5c86a-2d7d-4dc9-8b82-fc37e1e1bcd8.jpg",
+  "name": "100% Cotton Curtains, Pack of 2 – Palm Lagoon Green",
+  "price_inr": 1371,
   "rank": 2,
   "size": "textile",
-  "slot": "curtain — solid blackout"
+  "slot": "curtain — light print"
  },
  {
-  "buy_link": "https://urbanspacestore.in/products/buy-ethnic-blackout-blue-cotton-curtains-online",
+  "buy_link": "https://urbanspacestore.in/products/multicolor-ikat-organe-cotton-boho-curtain-for-living-room-1-piece",
   "category": "Curtains",
-  "dims": "2 panels, each 5 ft x 4 ft (152 cm x 122 cm)",
-  "handle": "buy-ethnic-blackout-blue-cotton-curtains-online",
-  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/US_CT_0292LibertyBlue_1_1800x1800_3_314236cd-0e44-4790-b7b9-22f76dda4a6e.webp",
-  "name": "100% Cotton Ethnic Room Darkening Curtains, Pack of 2 – Liberty Blue",
-  "price_inr": 1371,
+  "dims": "1 panel, 5 ft x 4 ft (152 cm x 122 cm)",
+  "handle": "multicolor-ikat-organe-cotton-boho-curtain-for-living-room-1-piece",
+  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/1_be1bfbd6-172d-462a-aa90-1d3891142a1e.webp",
+  "name": "100% Cotton Room-Darkening Boho Curtain, Pack of 1 – Ikat Orange",
+  "price_inr": 783,
   "rank": 3,
   "size": "textile",
-  "slot": "curtain — block print"
+  "slot": "curtain — multicolour ikat"
+ },
+ {
+  "buy_link": "https://urbanspacestore.in/products/ethnic-cotton-curtains-for-living-room",
+  "category": "Curtains",
+  "dims": "2 panels, each 5 ft x 4 ft (152 cm x 122 cm)",
+  "handle": "ethnic-cotton-curtains-for-living-room",
+  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/PVP04359_6dd4559e-c0bf-4f58-98ec-cf952716f8a0.jpg",
+  "name": "100% Cotton Room-Darkening Ethnic Curtains, Pack of 2 – High Garden Red",
+  "price_inr": 1371,
+  "rank": 4,
+  "size": "textile",
+  "slot": "curtain — ethnic print"
+ },
+ {
+  "buy_link": "https://urbanspacestore.in/products/luxurious-room-darkening-digital-printed-curtains-blackout-geometric-fins-sage-green",
+  "category": "Curtains",
+  "dims": "1 panel, 5 ft x 4 ft (152 cm x 122 cm)",
+  "handle": "luxurious-room-darkening-digital-printed-curtains-blackout-geometric-fins-sage-green",
+  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/fins_blue_2_313cb0cd-9d0f-477a-941c-985737d953ab.jpg",
+  "name": "Heavy Satin Blackout (80%) Printed Curtain, Pack of 1 – Fins, Rustic Blue",
+  "price_inr": 759,
+  "rank": 5,
+  "size": "textile",
+  "slot": "curtain — blackout, geometric"
+ },
+ {
+  "buy_link": "https://urbanspacestore.in/products/buttercream-linen-texture-sheer-curtain-with-pom-pom-for-living-room-balcony",
+  "category": "Curtains",
+  "dims": "2 panels, each 5 ft x 4 ft (152 cm x 122 cm)",
+  "handle": "buttercream-linen-texture-sheer-curtain-with-pom-pom-for-living-room-balcony",
+  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/1_4e98e8a2-9de3-4015-a585-1bf5ddefb1d3.webp",
+  "name": "Linen-Texture Sheer Curtains with Pom Pom, Pack of 2 – Buttercream",
+  "price_inr": 1469,
+  "rank": 6,
+  "size": "textile",
+  "slot": "curtain — sheer, pom-pom trim"
  },
  {
   "buy_link": "https://urbanspacestore.in/products/divine-collection-100-cotton-double-bedsheet-with-2-pillow-covers-motif-red",
@@ -43,21 +79,9 @@
   "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/1_de1b2fe8-660b-4a7b-9530-a0e3a7f604fb.webp",
   "name": "Divine Collection Cotton Double Bedsheet with 2 Pillow Covers – Motif Red",
   "price_inr": 832,
-  "rank": 4,
+  "rank": 7,
   "size": "textile",
-  "slot": "bedding — #1 best-seller, red ethnic print"
- },
- {
-  "buy_link": "https://urbanspacestore.in/products/divine-collection-cotton-bedsheet-with-2-pillow-covers-adaa-blue",
-  "category": "Bedding",
-  "dims": "Double bedsheet + 2 pillow covers",
-  "handle": "divine-collection-cotton-bedsheet-with-2-pillow-covers-adaa-blue",
-  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/1_3df7a7c7-ffea-4b43-baeb-fb9b2047641b.webp",
-  "name": "Divine Collection Cotton Double Bedsheet with 2 Pillow Covers – Adaa Blue",
-  "price_inr": 636,
-  "rank": 5,
-  "size": "textile",
-  "slot": "bedding — dense ethnic print"
+  "slot": "bedding — #1 seller"
  },
  {
   "buy_link": "https://urbanspacestore.in/products/serene-200-tc-100-cotton-printed-double-bedsheet-with-pillow-covers-majestic-pink",
@@ -67,20 +91,32 @@
   "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/1_68595c11-77ad-4a6d-8bcb-2eb69e6c0c64.webp",
   "name": "Serene 200 TC Cotton Double Bedsheet with Pillow Covers – Majestic Pink",
   "price_inr": 1175,
-  "rank": 6,
+  "rank": 8,
   "size": "textile",
-  "slot": "bedding — white base, large florals"
+  "slot": "bedding — tested 1 Dec"
  },
  {
-  "buy_link": "https://urbanspacestore.in/products/bohemian-carpets-for-living-room?variant=43891426296049",
-  "category": "Rugs",
-  "dims": "4 ft x 6 ft (122 cm x 183 cm)",
-  "handle": "bohemian-carpets-for-living-room",
-  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/1_be6b26f8-cf97-4130-a498-d6888ab04aad.jpg",
-  "name": "Aurora 3D Digital Area Rug – Bohemian Diamond, 4 x 6 ft",
-  "price_inr": 2299,
-  "rank": 7,
+  "buy_link": "https://urbanspacestore.in/products/divine-100-cotton-double-bedsheet-with-2-pillow-covers-spring-sage-green",
+  "category": "Bedding",
+  "dims": "Double bedsheet + 2 pillow covers",
+  "handle": "divine-100-cotton-double-bedsheet-with-2-pillow-covers-spring-sage-green",
+  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/1_61c35430-4ac7-4989-be67-189e6f4d424a.webp",
+  "name": "Divine Collection Cotton Double Bedsheet with 2 Pillow Covers – Spring Sage Green",
+  "price_inr": 832,
+  "rank": 9,
   "size": "textile",
-  "slot": "rug — dark, patterned"
+  "slot": "bedding"
+ },
+ {
+  "buy_link": "https://urbanspacestore.in/products/cotton-double-bedsheet-with-2-pillow-covers-floral-peach",
+  "category": "Bedding",
+  "dims": "Double bedsheet + 2 pillow covers",
+  "handle": "cotton-double-bedsheet-with-2-pillow-covers-floral-peach",
+  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/Floral_Feast_Peach_e29b4c51-a466-41d5-81d4-c26dee7d3d92.webp",
+  "name": "Cotton Double Bedsheet with Pillow Covers – Floral Feast Peach",
+  "price_inr": 1175,
+  "rank": 10,
+  "size": "textile",
+  "slot": "bedding"
  }
 ]

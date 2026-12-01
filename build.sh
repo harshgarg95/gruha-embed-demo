@@ -26,7 +26,7 @@ SITE_DIR=demo SITE_PRODUCTS=demo/products.json \
   SITE_BRAND="THE DEMO STORE" \
   SITE_TITLE="The Demo Store" \
   SITE_SOURCE="live Indian furniture, décor and home-textile catalogues" \
-  SITE_NAV="Sofas,Furniture,Lighting,Décor,Mirrors,Curtains,Bedding,Rugs" \
+  SITE_NAV="Sofas,Furniture,Lighting,Décor,Mirrors,Curtains,Bedding" \
   node decorkart/build-site.mjs
 
 echo
@@ -36,3 +36,11 @@ node scripts/make-furniture-redirects.mjs
 
 echo
 echo "done. Widget version is set in decorkart/build-site.mjs (WIDGET)."
+
+echo
+echo "== /demo/home-textiles: curtains + bedding only (1 Dec 2026, for Urban Space to self-test) =="
+SITE_SAMPLE=0 SITE_DIR=demo/home-textiles SITE_PRODUCTS=urbanspace/products.json \
+  SITE_BASE=/demo/home-textiles/ SITE_BRAND="THE DEMO STORE" \
+  SITE_TITLE="The Demo Store — Curtains & Bedding" \
+  SITE_SOURCE="a live Indian home-textile catalogue" SITE_NAV="Curtains,Bedding" \
+  node decorkart/build-site.mjs
