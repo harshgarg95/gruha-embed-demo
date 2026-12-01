@@ -815,7 +815,8 @@
     if (a.some(function (x) { return x.image_url === p.image_url && x.name === p.name })) return 'dup'
     if (a.length >= HARD_CAP) return 'full'
     a.push({ name: p.name, price_inr: p.price_inr, image_url: p.image_url, buy_link: p.buy_link,
-             product_id: p.product_id || null, variant: p.variant || null })
+             product_id: p.product_id || null, variant: p.variant || null,
+             klass: p.klass || '', dims: p.dims || '' })   // 1 Dec: a look item lost its class + size
     lookSet(a); return 'ok'
   }
 
