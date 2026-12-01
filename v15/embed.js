@@ -241,7 +241,7 @@
   .g-dl:hover{background:#e6ecea}\
   .g-buy{background:#1f2d2b;color:#fff}\
   .g-wa{background:#25d366;color:#fff}\
-  .g-err{background:#fdeceb;color:#b4231b;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:4px}\
+  .g-err{background:#fdeceb;color:#b4231b;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:4px}.g-err.g-limit{background:#fff5e1;color:#6b4a00;border:1px solid #f1d9a6}\
   .g-link{all:unset;cursor:pointer;color:#1f2d2b;font-weight:600;text-decoration:underline;font-size:14px;display:inline-block;margin-top:10px}\
   .g-tips{background:#f7f9f8;border:1px solid #e7ecea;border-radius:12px;padding:10px 12px;margin:0 0 12px}\
   .g-tips-t{font-size:12px;font-weight:700;color:#1f2d2b;margin-bottom:8px;letter-spacing:.01em}\
@@ -582,11 +582,24 @@
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j } }) })
       .then(function (res) {
         clearTimeout(loadTimer)
-        if (!res.ok || !res.j.renderDataUrl) throw new Error((res.j && res.j.error) || 'Preview failed — please try again.')
+        if (!res.ok || !res.j.renderDataUrl) {
+          var er = new Error((res.j && res.j.error) || 'Preview failed — please try again.')
+          er.limit = !!(res.j && res.j.limit_reached)   // 1 Dec: a daily limit is a notice, not an error
+          throw er
+        }
         inFlight = false
         renderResult(res.j, prod)
       })
-      .catch(function (e) { clearTimeout(loadTimer); inFlight = false; $('.g-err').textContent = e.message || 'Preview failed — please try again.'; show('err') })
+      .catch(function (e) {
+        clearTimeout(loadTimer); inFlight = false
+        var box = $('.g-err'), lim = !!(e && e.limit)
+        box.classList.toggle('g-limit', lim)
+        box.textContent = ''
+        if (lim) { var h = document.createElement('b'); h.textContent = 'Daily limit reached'; box.appendChild(h); box.appendChild(document.createElement('br')) }
+        box.appendChild(document.createTextNode(e.message || 'Preview failed — please try again.'))
+        $('.g-retry').style.display = lim ? 'none' : ''
+        show('err')
+      })
   }
 
   // A rapid double-tap must never buy two renders. Observed behaviour was already one render per
@@ -1114,7 +1127,7 @@
           }),
         }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j } }) })
           .then(function (res) {
-            if (!res.ok || !res.j.renderDataUrl) throw new Error((res.j && res.j.error) || 'Preview failed.')
+            if (!res.ok || !res.j.renderDataUrl) throw new Error((res.j && res.j.limit_reached ? 'Daily limit reached. ' : '') + ((res.j && res.j.error) || 'Preview failed.'))
             current = res.j.renderDataUrl; i++; step()
           })
           .catch(function (e) { L('.l-err').textContent = e.message || 'Preview failed.'; lshow('err') })
