@@ -36,16 +36,16 @@
   "slot": "curtain — block print"
  },
  {
-  "buy_link": "https://urbanspacestore.in/products/divine-collection-cotton-bedsheet-with-2-pillow-covers-chhaya-mustard",
+  "buy_link": "https://urbanspacestore.in/products/divine-collection-100-cotton-double-bedsheet-with-2-pillow-covers-motif-red",
   "category": "Bedding",
   "dims": "Double bedsheet + 2 pillow covers",
-  "handle": "divine-collection-cotton-bedsheet-with-2-pillow-covers-chhaya-mustard",
-  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/1_969d3915-2c35-4251-81c2-32567078e27d.webp",
-  "name": "Divine Collection Cotton Double Bedsheet with 2 Pillow Covers – Chhaya Mustard",
-  "price_inr": 636,
+  "handle": "divine-collection-100-cotton-double-bedsheet-with-2-pillow-covers-motif-red",
+  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/1_de1b2fe8-660b-4a7b-9530-a0e3a7f604fb.webp",
+  "name": "Divine Collection Cotton Double Bedsheet with 2 Pillow Covers – Motif Red",
+  "price_inr": 832,
   "rank": 4,
   "size": "textile",
-  "slot": "bedding — bright floral"
+  "slot": "bedding — #1 best-seller, red ethnic print"
  },
  {
   "buy_link": "https://urbanspacestore.in/products/divine-collection-cotton-bedsheet-with-2-pillow-covers-adaa-blue",
@@ -82,29 +82,5 @@
   "rank": 7,
   "size": "textile",
   "slot": "rug — dark, patterned"
- },
- {
-  "buy_link": "https://urbanspacestore.in/products/urban-space-geometrical-carpets-rug?variant=43891425706225",
-  "category": "Rugs",
-  "dims": "4 ft x 6 ft (122 cm x 183 cm)",
-  "handle": "urban-space-geometrical-carpets-rug",
-  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/1_85d8c9cd-792b-4d99-b516-173cb945fa1e.jpg",
-  "name": "Aurora 3D Digital Area Rug – Geometric Colour Block, 4 x 6 ft",
-  "price_inr": 2899,
-  "rank": 8,
-  "size": "textile",
-  "slot": "rug — bold colour blocks"
- },
- {
-  "buy_link": "https://urbanspacestore.in/products/cotton-printed-rugs-dhurries-for-bedroom-with-tassels?variant=43891459948785",
-  "category": "Rugs",
-  "dims": "4 ft x 6 ft (122 cm x 183 cm)",
-  "handle": "cotton-printed-rugs-dhurries-for-bedroom-with-tassels",
-  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/kudos_07_1_1004bf6d-595b-4b06-90e3-749b3372fa07.jpg",
-  "name": "Natural Cotton Printed Dhurrie Rug with Tassels, 4 x 6 ft",
-  "price_inr": 1899,
-  "rank": 9,
-  "size": "textile",
-  "slot": "rug — flat-weave dhurrie, tassels"
  }
 ]
