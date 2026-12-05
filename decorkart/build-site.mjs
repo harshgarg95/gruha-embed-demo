@@ -113,7 +113,12 @@ const BAR = `<div class="bar">
   <nav><a href="${BASE}">Shop all</a>${NAV.map((n) => `<span>${n}</span>`).join('')}</nav>
 </div>`
 
-const head = (title, desc) => `<!doctype html>
+// 6 Dec 2026: link previews. Outreach is one DM per brand, so the link's own preview has to carry
+// the picture. Each demo page gets og/twitter tags: the segment image (SITE_OG_IMAGE) on the listing,
+// the product photo on product pages.
+const OG_IMAGE = process.env.SITE_OG_IMAGE || 'https://room.gruhalabs.com/media/walkthrough-poster.jpg'
+const OG_HEADLINE = process.env.SITE_OG_TITLE || ''
+const head = (title, desc, img = OG_IMAGE, path = '') => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -121,6 +126,14 @@ const head = (title, desc) => `<!doctype html>
 <meta name="robots" content="noindex">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
+<meta property="og:site_name" content="Gruha">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(OG_HEADLINE || title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="${esc(img)}">
+<meta property="og:url" content="https://room.gruhalabs.com${esc(BASE + path)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${esc(img)}">
 <style>${CSS}</style>
 </head>
 <body>`
@@ -193,6 +206,7 @@ for (const p of products) {
   writeFileSync(new URL(`./p/${p.handle}.html`, here), `${head(
     `${p.name} — ${TITLE} (Gruha demo)`,
     `${p.name}, ${inr(p.price_inr)}. See it in your own room before you buy.`,
+    sized(p.image_url, 1200), `p/${p.handle}`,
   )}
 ${BAR}
 <div class="wrap">
