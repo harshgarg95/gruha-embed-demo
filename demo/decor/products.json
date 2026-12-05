@@ -1,0 +1,94 @@
+[
+ {
+  "handle": "blue-chinoiserie-scalloped-fruit-bowl",
+  "name": "Blue Chinoiserie Scalloped Fruit Bowl",
+  "category": "Decorative Bowls",
+  "slot": "tabletop bowl",
+  "size": "small-decor",
+  "price_inr": 4480,
+  "image_url": "https://cdn.shopify.com/s/files/1/0962/2574/files/Blue-and-WhiteBowlwithTropicalFruits_1__converted.webp?v=1791636897",
+  "buy_link": "https://thedecorkart.com/products/blue-chinoiserie-scalloped-fruit-bowl",
+  "dims": "30 cm x 30 cm x 16 cm",
+  "rank": 1
+ },
+ {
+  "handle": "charming-duck-tabletop-decor-blue",
+  "name": "Charming Duck Tabletop Decor",
+  "category": "Table Top Decor",
+  "slot": "tabletop · 4 finishes",
+  "size": "small-decor",
+  "price_inr": 476,
+  "image_url": "https://cdn.shopify.com/s/files/1/0962/2574/files/2_24_e26e70ad-2f91-4ab7-a094-6f1888baebfe.png?v=1789971306",
+  "buy_link": "https://thedecorkart.com/products/charming-duck-tabletop-decor-blue",
+  "dims": "5 cm × 5 cm × 8.5 cm",
+  "variants": [
+   {
+    "label": "Blue",
+    "price_inr": 476,
+    "image_url": "https://cdn.shopify.com/s/files/1/0962/2574/files/2_24_e26e70ad-2f91-4ab7-a094-6f1888baebfe.png?v=1789971306",
+    "buy_link": "https://thedecorkart.com/products/charming-duck-tabletop-decor-blue"
+   },
+   {
+    "label": "Green",
+    "price_inr": 476,
+    "image_url": "https://cdn.shopify.com/s/files/1/0962/2574/files/2_23_36598153-0dd5-428e-8386-a366ac0092b8.png?v=1789971547",
+    "buy_link": "https://thedecorkart.com/products/charming-duck-tabletop-decor-green"
+   },
+   {
+    "label": "Purple",
+    "price_inr": 476,
+    "image_url": "https://cdn.shopify.com/s/files/1/0962/2574/files/2_16_1035d3c6-9e56-441d-aa66-0c94ce6303de.png?v=1789971072",
+    "buy_link": "https://thedecorkart.com/products/charming-duck-tabletop-decor-purple"
+   }
+  ],
+  "rank": 2
+ },
+ {
+  "handle": "fluted-classic-table-lamp",
+  "name": "Fluted Classic Table Lamp",
+  "category": "Table Lamps",
+  "slot": "table lamp",
+  "size": "small-decor",
+  "price_inr": 5026,
+  "image_url": "https://cdn.shopify.com/s/files/1/0962/2574/files/1C3A2455.jpg?v=1791356591",
+  "buy_link": "https://thedecorkart.com/products/fluted-classic-table-lamp",
+  "dims": "",
+  "rank": 3
+ },
+ {
+  "handle": "sky-blossom-garden-stool",
+  "name": "Sky Blossom Garden Stool",
+  "category": "Ottomans & Pouffes",
+  "slot": "garden stool",
+  "size": "mid",
+  "price_inr": 7680,
+  "image_url": "https://cdn.shopify.com/s/files/1/0962/2574/files/1100_529.webp?v=1781948144",
+  "buy_link": "https://thedecorkart.com/products/sky-blossom-garden-stool",
+  "dims": "31 cm x 31 cm x 44 cm",
+  "rank": 4
+ },
+ {
+  "handle": "the-versailles-distressed-baroque-floor-mirror",
+  "name": "The Versailles Distressed Baroque Floor Mirror",
+  "category": "Mirrors",
+  "slot": "floor mirror",
+  "size": "large-floor",
+  "price_inr": 24140,
+  "image_url": "https://cdn.shopify.com/s/files/1/0962/2574/files/JHN13_12__converted.webp?v=1791007584",
+  "buy_link": "https://thedecorkart.com/products/the-versailles-distressed-baroque-floor-mirror",
+  "dims": "60 cm x 4 cm x 150 cm",
+  "rank": 5
+ },
+ {
+  "handle": "equine-framed-art",
+  "name": "'Equine' Sandblast Framed Wall Art",
+  "category": "Wall Decor",
+  "slot": "wall art — wall plane",
+  "size": "mid",
+  "price_inr": 13200,
+  "image_url": "https://cdn.shopify.com/s/files/1/0962/2574/files/zzz_87.webp?v=1782989988",
+  "buy_link": "https://thedecorkart.com/products/equine-framed-art",
+  "dims": "88.9 cm x 5 cm x 129.5 cm",
+  "rank": 6
+ }
+]

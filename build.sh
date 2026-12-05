@@ -20,13 +20,13 @@ echo "== demo storefront (/demo): ALL demo products in one place =="
 # they are; demo/products.json is MERGED from them (seating first), never edited by hand.
 ( cd decorkart && node build-catalog.mjs )
 ( cd furniture && node build-catalog.mjs )
-node scripts/merge-demo-catalogue.mjs
+node scripts/build-segments.mjs   # 5 Dec: /demo, /demo/furniture, /demo/decor (replaces merge-demo-catalogue)
 SITE_DIR=demo SITE_PRODUCTS=demo/products.json \
   SITE_BASE=/demo/ \
   SITE_BRAND="THE DEMO STORE" \
   SITE_TITLE="The Demo Store" \
-  SITE_SOURCE="live Indian furniture, décor and home-textile catalogues" \
-  SITE_NAV="Sofas,Furniture,Lighting,Décor,Mirrors,Curtains,Bedding" \
+  SITE_SOURCE="live Indian furniture and décor catalogues" \
+  SITE_NAV="Sofas,Furniture,Lighting,Décor,Mirrors" \
   node decorkart/build-site.mjs
 
 echo
@@ -43,4 +43,15 @@ SITE_SAMPLE=0 SITE_DIR=demo/home-textiles SITE_PRODUCTS=urbanspace/products.json
   SITE_BASE=/demo/home-textiles/ SITE_BRAND="THE DEMO STORE" \
   SITE_TITLE="The Demo Store — Curtains & Bedding" \
   SITE_SOURCE="a live Indian home-textile catalogue" SITE_NAV="Curtains,Bedding" \
+  node decorkart/build-site.mjs
+
+echo
+echo "== /demo/furniture and /demo/decor: one fixed link per kind of client (5 Dec 2026) =="
+SITE_DIR=demo/furniture SITE_PRODUCTS=demo/furniture/products.json SITE_BASE=/demo/furniture/ \
+  SITE_BRAND="THE DEMO STORE" SITE_TITLE="The Demo Store — Furniture" \
+  SITE_SOURCE="live Indian furniture catalogues" SITE_NAV="Sofas,Chairs,Tables,Storage" \
+  node decorkart/build-site.mjs
+SITE_DIR=demo/decor SITE_PRODUCTS=demo/decor/products.json SITE_BASE=/demo/decor/ \
+  SITE_BRAND="THE DEMO STORE" SITE_TITLE="The Demo Store — Décor" \
+  SITE_SOURCE="a live Indian décor catalogue" SITE_NAV="Mirrors,Wall art,Lighting,Tabletop" \
   node decorkart/build-site.mjs

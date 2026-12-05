@@ -84,18 +84,6 @@
   "rank": 7
  },
  {
-  "handle": "vintage-bohemian-chic-round-floor-rug",
-  "name": "Vintage Bohemian Chic Round Floor Rug",
-  "category": "Rugs",
-  "slot": "rug — floor plane",
-  "size": "large-floor",
-  "price_inr": 2880,
-  "image_url": "https://cdn.shopify.com/s/files/1/0962/2574/files/009A2706.jpg?v=1751366928",
-  "buy_link": "https://thedecorkart.com/products/vintage-bohemian-chic-round-floor-rug",
-  "dims": "120 cm x 120 cm x 1.5 cm",
-  "rank": 8
- },
- {
   "handle": "provence-scrollwork-console-table",
   "name": "Provence Scrollwork Console Table",
   "category": "Console Tables",
@@ -105,7 +93,7 @@
   "image_url": "https://cdn.shopify.com/s/files/1/0962/2574/files/JHN13_16__converted.webp?v=1791007234",
   "buy_link": "https://thedecorkart.com/products/provence-scrollwork-console-table",
   "dims": "138 cm x 39 cm x 77 cm",
-  "rank": 9
+  "rank": 8
  },
  {
   "handle": "charming-duck-tabletop-decor-blue",
@@ -137,7 +125,7 @@
     "buy_link": "https://thedecorkart.com/products/charming-duck-tabletop-decor-purple"
    }
   ],
-  "rank": 10
+  "rank": 9
  },
  {
   "handle": "fluted-classic-table-lamp",
@@ -149,7 +137,7 @@
   "image_url": "https://cdn.shopify.com/s/files/1/0962/2574/files/1C3A2455.jpg?v=1791356591",
   "buy_link": "https://thedecorkart.com/products/fluted-classic-table-lamp",
   "dims": "",
-  "rank": 11
+  "rank": 10
  },
  {
   "handle": "cromwell-spruce-cabinet-tall",
@@ -161,7 +149,7 @@
   "image_url": "https://cdn.shopify.com/s/files/1/0962/2574/files/Untitled-5_b1568356-2a7d-4d9f-a116-0e36dd3a5443.jpg?v=1745992907",
   "buy_link": "https://thedecorkart.com/products/cromwell-spruce-cabinet-tall",
   "dims": "36 cm x 80 cm x 101 cm",
-  "rank": 12
+  "rank": 11
  },
  {
   "handle": "sky-blossom-garden-stool",
@@ -173,7 +161,7 @@
   "image_url": "https://cdn.shopify.com/s/files/1/0962/2574/files/1100_529.webp?v=1781948144",
   "buy_link": "https://thedecorkart.com/products/sky-blossom-garden-stool",
   "dims": "31 cm x 31 cm x 44 cm",
-  "rank": 13
+  "rank": 12
  },
  {
   "handle": "royal-orbit-serving-bar-cart",
@@ -185,7 +173,7 @@
   "image_url": "https://cdn.shopify.com/s/files/1/0962/2574/files/furniture_8.webp?v=1786696560",
   "buy_link": "https://thedecorkart.com/products/royal-orbit-serving-bar-cart",
   "dims": "58 cm x 58 cm x 74 cm",
-  "rank": 14
+  "rank": 13
  },
  {
   "handle": "the-versailles-distressed-baroque-floor-mirror",
@@ -197,7 +185,7 @@
   "image_url": "https://cdn.shopify.com/s/files/1/0962/2574/files/JHN13_12__converted.webp?v=1791007584",
   "buy_link": "https://thedecorkart.com/products/the-versailles-distressed-baroque-floor-mirror",
   "dims": "60 cm x 4 cm x 150 cm",
-  "rank": 15
+  "rank": 14
  },
  {
   "handle": "equine-framed-art",
@@ -209,126 +197,6 @@
   "image_url": "https://cdn.shopify.com/s/files/1/0962/2574/files/zzz_87.webp?v=1782989988",
   "buy_link": "https://thedecorkart.com/products/equine-framed-art",
   "dims": "88.9 cm x 5 cm x 129.5 cm",
-  "rank": 16
- },
- {
-  "buy_link": "https://urbanspacestore.in/products/yellow-star-geometric-boho-cotton-curtain-for-living-room-1-piece",
-  "category": "Curtains",
-  "dims": "1 panel, 5 ft x 4 ft (152 cm x 122 cm)",
-  "handle": "yellow-star-geometric-boho-cotton-curtain-for-living-room-1-piece",
-  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/1_f7f8b85a-ba97-4e1e-9bef-58e247d5401d.webp",
-  "name": "Premium 100% Cotton Curtain, Pack of 1 – Yellow Star",
-  "price_inr": 699,
-  "rank": 17,
-  "size": "textile",
-  "slot": "curtain — #1 seller, bold"
- },
- {
-  "buy_link": "https://urbanspacestore.in/products/100-cotton-curtains-for-living-room-bedroom-curtains-pack-of-2-curtains-palm-lagoon-green",
-  "category": "Curtains",
-  "dims": "2 panels, each 5 ft x 4 ft (152 cm x 122 cm)",
-  "handle": "100-cotton-curtains-for-living-room-bedroom-curtains-pack-of-2-curtains-palm-lagoon-green",
-  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/1_3_2ac5c86a-2d7d-4dc9-8b82-fc37e1e1bcd8.jpg",
-  "name": "100% Cotton Curtains, Pack of 2 – Palm Lagoon Green",
-  "price_inr": 1371,
-  "rank": 18,
-  "size": "textile",
-  "slot": "curtain — light print"
- },
- {
-  "buy_link": "https://urbanspacestore.in/products/multicolor-ikat-organe-cotton-boho-curtain-for-living-room-1-piece",
-  "category": "Curtains",
-  "dims": "1 panel, 5 ft x 4 ft (152 cm x 122 cm)",
-  "handle": "multicolor-ikat-organe-cotton-boho-curtain-for-living-room-1-piece",
-  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/1_be1bfbd6-172d-462a-aa90-1d3891142a1e.webp",
-  "name": "100% Cotton Room-Darkening Boho Curtain, Pack of 1 – Ikat Orange",
-  "price_inr": 783,
-  "rank": 19,
-  "size": "textile",
-  "slot": "curtain — multicolour ikat"
- },
- {
-  "buy_link": "https://urbanspacestore.in/products/ethnic-cotton-curtains-for-living-room",
-  "category": "Curtains",
-  "dims": "2 panels, each 5 ft x 4 ft (152 cm x 122 cm)",
-  "handle": "ethnic-cotton-curtains-for-living-room",
-  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/PVP04359_6dd4559e-c0bf-4f58-98ec-cf952716f8a0.jpg",
-  "name": "100% Cotton Room-Darkening Ethnic Curtains, Pack of 2 – High Garden Red",
-  "price_inr": 1371,
-  "rank": 20,
-  "size": "textile",
-  "slot": "curtain — ethnic print"
- },
- {
-  "buy_link": "https://urbanspacestore.in/products/luxurious-room-darkening-digital-printed-curtains-blackout-geometric-fins-sage-green",
-  "category": "Curtains",
-  "dims": "1 panel, 5 ft x 4 ft (152 cm x 122 cm)",
-  "handle": "luxurious-room-darkening-digital-printed-curtains-blackout-geometric-fins-sage-green",
-  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/fins_blue_2_313cb0cd-9d0f-477a-941c-985737d953ab.jpg",
-  "name": "Heavy Satin Blackout (80%) Printed Curtain, Pack of 1 – Fins, Rustic Blue",
-  "price_inr": 759,
-  "rank": 21,
-  "size": "textile",
-  "slot": "curtain — blackout, geometric"
- },
- {
-  "buy_link": "https://urbanspacestore.in/products/buttercream-linen-texture-sheer-curtain-with-pom-pom-for-living-room-balcony",
-  "category": "Curtains",
-  "dims": "2 panels, each 5 ft x 4 ft (152 cm x 122 cm)",
-  "handle": "buttercream-linen-texture-sheer-curtain-with-pom-pom-for-living-room-balcony",
-  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/1_4e98e8a2-9de3-4015-a585-1bf5ddefb1d3.webp",
-  "name": "Linen-Texture Sheer Curtains with Pom Pom, Pack of 2 – Buttercream",
-  "price_inr": 1469,
-  "rank": 22,
-  "size": "textile",
-  "slot": "curtain — sheer, pom-pom trim"
- },
- {
-  "buy_link": "https://urbanspacestore.in/products/divine-collection-100-cotton-double-bedsheet-with-2-pillow-covers-motif-red",
-  "category": "Bedding",
-  "dims": "Double bedsheet 88 x 100 in (224 x 254 cm) + 2 pillow covers 17 x 27 in",
-  "handle": "divine-collection-100-cotton-double-bedsheet-with-2-pillow-covers-motif-red",
-  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/2_9c2f68ad-24d9-431b-b812-c54c375d65d2.webp",
-  "name": "Divine Collection Cotton Double Bedsheet with 2 Pillow Covers – Motif Red",
-  "price_inr": 832,
-  "rank": 23,
-  "size": "textile",
-  "slot": "bedding — #1 seller"
- },
- {
-  "buy_link": "https://urbanspacestore.in/products/serene-200-tc-100-cotton-printed-double-bedsheet-with-pillow-covers-majestic-pink",
-  "category": "Bedding",
-  "dims": "Double bedsheet 88 x 100 in (224 x 254 cm) + 2 pillow covers 17 x 27 in",
-  "handle": "serene-200-tc-100-cotton-printed-double-bedsheet-with-pillow-covers-majestic-pink",
-  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/1_68595c11-77ad-4a6d-8bcb-2eb69e6c0c64.webp",
-  "name": "Serene 200 TC Cotton Double Bedsheet with Pillow Covers – Majestic Pink",
-  "price_inr": 1175,
-  "rank": 24,
-  "size": "textile",
-  "slot": "bedding — tested 1 Dec"
- },
- {
-  "buy_link": "https://urbanspacestore.in/products/divine-100-cotton-double-bedsheet-with-2-pillow-covers-spring-sage-green",
-  "category": "Bedding",
-  "dims": "Double bedsheet 88 x 100 in (224 x 254 cm) + 2 pillow covers 17 x 27 in",
-  "handle": "divine-100-cotton-double-bedsheet-with-2-pillow-covers-spring-sage-green",
-  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/2_7b0196d9-e98f-469f-9b54-4425f38693ea.webp",
-  "name": "Divine Collection Cotton Double Bedsheet with 2 Pillow Covers – Spring Sage Green",
-  "price_inr": 832,
-  "rank": 25,
-  "size": "textile",
-  "slot": "bedding"
- },
- {
-  "buy_link": "https://urbanspacestore.in/products/cotton-double-bedsheet-with-2-pillow-covers-floral-peach",
-  "category": "Bedding",
-  "dims": "Double bedsheet 88 x 100 in (224 x 254 cm) + 2 pillow covers 17 x 27 in",
-  "handle": "cotton-double-bedsheet-with-2-pillow-covers-floral-peach",
-  "image_url": "https://cdn.shopify.com/s/files/1/0277/6757/0567/files/US_BS_S117_1.jpg",
-  "name": "Cotton Double Bedsheet with Pillow Covers – Floral Feast Peach",
-  "price_inr": 1175,
-  "rank": 26,
-  "size": "textile",
-  "slot": "bedding"
+  "rank": 15
  }
 ]
