@@ -15,7 +15,7 @@
  *   REAL=1 node scripts/smoke_render.mjs          # hits the live function, costs ~1 render
  *   URL=http://127.0.0.1:8777 node scripts/...    # test a local build instead of production
  */
-import { chromium } from '/Users/harshgarg/Desktop/design-your-dream-home/node_modules/playwright/index.mjs'
+import { chromium } from '/Users/harshgarg/Desktop/Gruha/code/design-your-dream-home/node_modules/playwright/index.mjs'
 import fs from 'fs'
 import path from 'path'
 

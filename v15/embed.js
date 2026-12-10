@@ -72,6 +72,16 @@
 
   // Consent audit trail. Bump CONSENT_VERSION whenever the wording below changes.
   var CONSENT_VERSION = '2026-10-09.v1'
+  // 10 Dec 2026 (Harsh): anything that is not the shopper's fault gets one short, plain message --
+  // never raw browser/parser text such as "Failed to fetch", "Load failed" or "Unexpected token <".
+  // The server's own messages are already short and are shown as sent; everything else gets this.
+  var MSG_TEMP = 'Previews are temporarily unavailable. Please try again in a few minutes.'
+  // A reply that is not JSON (a paused or unreachable backend answers with an HTML page) must read
+  // as "temporarily unavailable", not as a parser error.
+  function readJson (r) {
+    return r.json().then(function (j) { return { ok: r.ok, j: j || {} } }, function () { return { ok: false, j: {} } })
+  }
+  function shopperMsg (e) { return (e && e.srv && e.message) || MSG_TEMP }
   var PRIVACY_URL = 'https://harshgarg95.github.io/gruha-embed-demo/privacy.html'
   // Stable random per-browser id, used only for the per-device daily cap. Not personal data;
   // the server stores it hashed. Clearing it is possible, which is why an IP cap backs it up.
@@ -579,11 +589,12 @@
         currency: CURRENCY,
       }),
     })
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j } }) })
+      .then(readJson)
       .then(function (res) {
         clearTimeout(loadTimer)
         if (!res.ok || !res.j.renderDataUrl) {
-          var er = new Error((res.j && res.j.error) || 'Preview failed — please try again.')
+          var er = new Error((res.j && res.j.error) || MSG_TEMP)
+          er.srv = true
           er.limit = !!(res.j && res.j.limit_reached)   // 1 Dec: a daily limit is a notice, not an error
           throw er
         }
@@ -596,7 +607,7 @@
         box.classList.toggle('g-limit', lim)
         box.textContent = ''
         if (lim) { var h = document.createElement('b'); h.textContent = 'Daily limit reached'; box.appendChild(h); box.appendChild(document.createElement('br')) }
-        box.appendChild(document.createTextNode(e.message || 'Preview failed — please try again.'))
+        box.appendChild(document.createTextNode(lim ? (e.message || '') : shopperMsg(e)))
         $('.g-retry').style.display = lim ? 'none' : ''
         show('err')
       })
@@ -774,7 +785,7 @@
           })()
         })
       })
-      .catch(function () { box.innerHTML = '<div class="g-hand-s">Could not start the hand-off.</div>' })
+      .catch(function () { box.innerHTML = '<div class="g-hand-s">' + MSG_TEMP + '</div>' })
   }
 
   // ---------------------------------------------------------------- Saved rooms
@@ -1125,12 +1136,12 @@
             photo: (i === 0 && !lroomKey) ? lmeta : null,        // metrics describe a NEW upload only
             look: lookId ? { id: lookId, index: i + 1, size: items.length } : null,
           }),
-        }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j } }) })
+        }).then(readJson)
           .then(function (res) {
-            if (!res.ok || !res.j.renderDataUrl) throw new Error((res.j && res.j.limit_reached ? 'Daily limit reached. ' : '') + ((res.j && res.j.error) || 'Preview failed.'))
+            if (!res.ok || !res.j.renderDataUrl) { var er = new Error((res.j && res.j.limit_reached ? 'Daily limit reached. ' : '') + ((res.j && res.j.error) || MSG_TEMP)); er.srv = true; throw er }
             current = res.j.renderDataUrl; i++; step()
           })
-          .catch(function (e) { L('.l-err').textContent = e.message || 'Preview failed.'; lshow('err') })
+          .catch(function (e) { L('.l-err').textContent = shopperMsg(e); lshow('err') })
       }
       step()
     })
