@@ -9,7 +9,7 @@
  *   node scripts/failure_messages.mjs                         # against a local copy of this repo
  *   URL=https://room.gruhalabs.com node scripts/failure_messages.mjs   # against the live site
  *
- * Run it before every release of v15/embed.js (or whatever version replaces it).
+ * Run it before every release of the widget (v16/embed.js since 22 Dec 2026).
  */
 import { chromium } from '/Users/harshgarg/Desktop/Gruha/code/design-your-dream-home/node_modules/playwright/index.mjs'
 import { spawn } from 'child_process'
@@ -78,7 +78,8 @@ for (const sc of SCENARIOS) {
   await page.locator('text=See it in your room').first().click()
   await page.waitForTimeout(1000)
   const OV = '.g-ov:not(.l-ov)'
-  await page.locator(OV + ' .g-consent-cb').first().check()
+  // v16 has no tick box (the Generate tap is consent); v15 pages still do.
+  if (await page.locator(OV + ' .g-consent-cb').count()) await page.locator(OV + ' .g-consent-cb').first().check()
   await page.evaluate(async ([b64, name]) => {
     const bin = atob(b64); const u8 = new Uint8Array(bin.length)
     for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i)

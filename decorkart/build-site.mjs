@@ -45,7 +45,7 @@ const TITLE    = process.env.SITE_TITLE   || 'The Décor Kart'
 // how loudly the chrome says so.
 const SOURCE   = process.env.SITE_SOURCE  || SHOPHOST
 
-const WIDGET = '/v15/embed.js'   // v15: the look result finally has Buy (per line) and Download, and '+ Add another product' goes somewhere
+const WIDGET = '/v16/embed.js'   // v16 (22 Dec): consent = the Generate tap, room row with Last used + New photo, no tips on textiles. v15: the look result finally has Buy (per line) and Download, and '+ Add another product' goes somewhere
 const ENDPOINT = 'https://txkxblempgconaeplqde.supabase.co/functions/v1/embed-render'
 const BRAND_KEY = 'gk_demo_dkart_2f9a4e6b1c83' // origin-locked to room.gruhalabs.com, own credit + daily cap
 
