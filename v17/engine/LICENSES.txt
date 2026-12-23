@@ -1,0 +1,5 @@
+Third-party components in this folder (all free for commercial use):
+- depth-small-q8.onnx: Depth Anything V2 SMALL (Yang et al.), ONNX export by onnx-community. Apache License 2.0.
+  https://huggingface.co/onnx-community/depth-anything-v2-small  (Only the Small model is Apache-2.0; Base/Large/Giant are non-commercial.)
+- ort.wasm.bundle.min.mjs, ort-wasm-simd-threaded.wasm: ONNX Runtime Web. MIT License, Copyright (c) Microsoft Corporation.
+Apache-2.0 text: https://www.apache.org/licenses/LICENSE-2.0   MIT text: https://opensource.org/license/mit
