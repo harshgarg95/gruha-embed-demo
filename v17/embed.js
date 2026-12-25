@@ -245,6 +245,7 @@
   .g-optout{all:unset;cursor:pointer;color:#4a5351;text-decoration:underline}\
   .g-optout:focus-visible{outline:2px solid #b08642;outline-offset:2px}\
   .g-card.g-wide{max-width:760px}\
+  @media(min-width:900px){.g-card.g-wide{max-width:min(1240px,96vw)}.g-wide .g-place{display:grid;grid-template-columns:minmax(0,1fr) 280px;grid-template-rows:repeat(7,max-content) 1fr;column-gap:24px}.g-wide .g-pl{display:contents}.g-wide .g-place>*,.g-wide .g-pl>*{grid-column:2}.g-wide .g-pl>.p-stage{grid-column:1;grid-row:1/-1}.g-wide .g-place .g-keep{text-align:left}}\
   .g-keep{font-size:12px;color:#4a5351;margin-top:8px;text-align:center}\
   .g-bar{height:6px;border-radius:3px;background:#e6ebe9;overflow:hidden;max-width:240px;margin:12px auto 0}\
   .g-bar i{display:block;height:100%;width:0;background:#1f2d2b;transition:width .2s}\
