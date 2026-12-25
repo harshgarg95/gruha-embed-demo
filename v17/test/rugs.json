@@ -1,0 +1,547 @@
+{
+ "products": [
+  {
+   "id": "kilim-rug-ivory",
+   "name": "Sample Kilim Rug",
+   "category": "Flat weave",
+   "color": "Ivory",
+   "hex": "#efe6d3",
+   "image": "rugs/kilim-rug-ivory.jpg",
+   "url": "rug-kilim.html?rug=kilim-rug-ivory",
+   "sizes": [
+    {
+     "label": "4 × 6 ft",
+     "l_cm": 183,
+     "w_cm": 122,
+     "price": 4999
+    },
+    {
+     "label": "5 × 8 ft",
+     "l_cm": 244,
+     "w_cm": 152,
+     "price": 7999
+    },
+    {
+     "label": "6 × 9 ft",
+     "l_cm": 274,
+     "w_cm": 183,
+     "price": 10999
+    },
+    {
+     "label": "8 × 10 ft",
+     "l_cm": 305,
+     "w_cm": 244,
+     "price": 15999
+    }
+   ]
+  },
+  {
+   "id": "kilim-rug-rust",
+   "name": "Sample Kilim Rug",
+   "category": "Flat weave",
+   "color": "Rust",
+   "hex": "#c8693f",
+   "image": "rugs/kilim-rug-rust.jpg",
+   "url": "rug-kilim.html?rug=kilim-rug-rust",
+   "sizes": [
+    {
+     "label": "4 × 6 ft",
+     "l_cm": 183,
+     "w_cm": 122,
+     "price": 4999
+    },
+    {
+     "label": "5 × 8 ft",
+     "l_cm": 244,
+     "w_cm": 152,
+     "price": 7999
+    },
+    {
+     "label": "6 × 9 ft",
+     "l_cm": 274,
+     "w_cm": 183,
+     "price": 10999
+    },
+    {
+     "label": "8 × 10 ft",
+     "l_cm": 305,
+     "w_cm": 244,
+     "price": 15999
+    }
+   ]
+  },
+  {
+   "id": "kilim-rug-sage",
+   "name": "Sample Kilim Rug",
+   "category": "Flat weave",
+   "color": "Sage",
+   "hex": "#9fb08c",
+   "image": "rugs/kilim-rug-sage.jpg",
+   "url": "rug-kilim.html?rug=kilim-rug-sage",
+   "sizes": [
+    {
+     "label": "4 × 6 ft",
+     "l_cm": 183,
+     "w_cm": 122,
+     "price": 4999
+    },
+    {
+     "label": "5 × 8 ft",
+     "l_cm": 244,
+     "w_cm": 152,
+     "price": 7999
+    },
+    {
+     "label": "6 × 9 ft",
+     "l_cm": 274,
+     "w_cm": 183,
+     "price": 10999
+    },
+    {
+     "label": "8 × 10 ft",
+     "l_cm": 305,
+     "w_cm": 244,
+     "price": 15999
+    }
+   ]
+  },
+  {
+   "id": "stripe-dhurrie-indigo",
+   "name": "Sample Stripe Dhurrie",
+   "category": "Flat weave",
+   "color": "Indigo",
+   "hex": "#2f4a72",
+   "image": "rugs/stripe-dhurrie-indigo.jpg",
+   "url": "rug-kilim.html?rug=stripe-dhurrie-indigo",
+   "sizes": [
+    {
+     "label": "4 × 6 ft",
+     "l_cm": 183,
+     "w_cm": 122,
+     "price": 2999
+    },
+    {
+     "label": "5 × 8 ft",
+     "l_cm": 244,
+     "w_cm": 152,
+     "price": 4499
+    },
+    {
+     "label": "6 × 9 ft",
+     "l_cm": 274,
+     "w_cm": 183,
+     "price": 5999
+    },
+    {
+     "label": "8 × 10 ft",
+     "l_cm": 305,
+     "w_cm": 244,
+     "price": 8499
+    },
+    {
+     "label": "2.5 × 8 ft runner",
+     "l_cm": 244,
+     "w_cm": 76,
+     "price": 2499
+    }
+   ]
+  },
+  {
+   "id": "stripe-dhurrie-mustard",
+   "name": "Sample Stripe Dhurrie",
+   "category": "Flat weave",
+   "color": "Mustard",
+   "hex": "#d3a13b",
+   "image": "rugs/stripe-dhurrie-mustard.jpg",
+   "url": "rug-kilim.html?rug=stripe-dhurrie-mustard",
+   "sizes": [
+    {
+     "label": "4 × 6 ft",
+     "l_cm": 183,
+     "w_cm": 122,
+     "price": 2999
+    },
+    {
+     "label": "5 × 8 ft",
+     "l_cm": 244,
+     "w_cm": 152,
+     "price": 4499
+    },
+    {
+     "label": "6 × 9 ft",
+     "l_cm": 274,
+     "w_cm": 183,
+     "price": 5999
+    },
+    {
+     "label": "8 × 10 ft",
+     "l_cm": 305,
+     "w_cm": 244,
+     "price": 8499
+    },
+    {
+     "label": "2.5 × 8 ft runner",
+     "l_cm": 244,
+     "w_cm": 76,
+     "price": 2499
+    }
+   ]
+  },
+  {
+   "id": "stripe-dhurrie-charcoal",
+   "name": "Sample Stripe Dhurrie",
+   "category": "Flat weave",
+   "color": "Charcoal",
+   "hex": "#4a4a4c",
+   "image": "rugs/stripe-dhurrie-charcoal.jpg",
+   "url": "rug-kilim.html?rug=stripe-dhurrie-charcoal",
+   "sizes": [
+    {
+     "label": "4 × 6 ft",
+     "l_cm": 183,
+     "w_cm": 122,
+     "price": 2999
+    },
+    {
+     "label": "5 × 8 ft",
+     "l_cm": 244,
+     "w_cm": 152,
+     "price": 4499
+    },
+    {
+     "label": "6 × 9 ft",
+     "l_cm": 274,
+     "w_cm": 183,
+     "price": 5999
+    },
+    {
+     "label": "8 × 10 ft",
+     "l_cm": 305,
+     "w_cm": 244,
+     "price": 8499
+    },
+    {
+     "label": "2.5 × 8 ft runner",
+     "l_cm": 244,
+     "w_cm": 76,
+     "price": 2499
+    }
+   ]
+  },
+  {
+   "id": "border-rug-beige",
+   "name": "Sample Border Rug",
+   "category": "Hand tufted",
+   "color": "Beige",
+   "hex": "#d9cbb2",
+   "image": "rugs/border-rug-beige.jpg",
+   "url": "rug-kilim.html?rug=border-rug-beige",
+   "sizes": [
+    {
+     "label": "4 × 6 ft",
+     "l_cm": 183,
+     "w_cm": 122,
+     "price": 5999
+    },
+    {
+     "label": "5 × 8 ft",
+     "l_cm": 244,
+     "w_cm": 152,
+     "price": 8999
+    },
+    {
+     "label": "6 × 9 ft",
+     "l_cm": 274,
+     "w_cm": 183,
+     "price": 11999
+    },
+    {
+     "label": "8 × 10 ft",
+     "l_cm": 305,
+     "w_cm": 244,
+     "price": 16999
+    }
+   ]
+  },
+  {
+   "id": "border-rug-green",
+   "name": "Sample Border Rug",
+   "category": "Hand tufted",
+   "color": "Green",
+   "hex": "#6f8a72",
+   "image": "rugs/border-rug-green.jpg",
+   "url": "rug-kilim.html?rug=border-rug-green",
+   "sizes": [
+    {
+     "label": "4 × 6 ft",
+     "l_cm": 183,
+     "w_cm": 122,
+     "price": 5999
+    },
+    {
+     "label": "5 × 8 ft",
+     "l_cm": 244,
+     "w_cm": 152,
+     "price": 8999
+    },
+    {
+     "label": "6 × 9 ft",
+     "l_cm": 274,
+     "w_cm": 183,
+     "price": 11999
+    },
+    {
+     "label": "8 × 10 ft",
+     "l_cm": 305,
+     "w_cm": 244,
+     "price": 16999
+    }
+   ]
+  },
+  {
+   "id": "medallion-rug-red",
+   "name": "Sample Medallion Rug",
+   "category": "Hand knotted",
+   "color": "Red",
+   "hex": "#9c3030",
+   "image": "rugs/medallion-rug-red.jpg",
+   "url": "rug-kilim.html?rug=medallion-rug-red",
+   "sizes": [
+    {
+     "label": "4 × 6 ft",
+     "l_cm": 183,
+     "w_cm": 122,
+     "price": 14999
+    },
+    {
+     "label": "5 × 8 ft",
+     "l_cm": 244,
+     "w_cm": 152,
+     "price": 22999
+    },
+    {
+     "label": "6 × 9 ft",
+     "l_cm": 274,
+     "w_cm": 183,
+     "price": 29999
+    },
+    {
+     "label": "8 × 10 ft",
+     "l_cm": 305,
+     "w_cm": 244,
+     "price": 44999
+    }
+   ]
+  },
+  {
+   "id": "medallion-rug-navy",
+   "name": "Sample Medallion Rug",
+   "category": "Hand knotted",
+   "color": "Navy",
+   "hex": "#27345c",
+   "image": "rugs/medallion-rug-navy.jpg",
+   "url": "rug-kilim.html?rug=medallion-rug-navy",
+   "sizes": [
+    {
+     "label": "4 × 6 ft",
+     "l_cm": 183,
+     "w_cm": 122,
+     "price": 14999
+    },
+    {
+     "label": "5 × 8 ft",
+     "l_cm": 244,
+     "w_cm": 152,
+     "price": 22999
+    },
+    {
+     "label": "6 × 9 ft",
+     "l_cm": 274,
+     "w_cm": 183,
+     "price": 29999
+    },
+    {
+     "label": "8 × 10 ft",
+     "l_cm": 305,
+     "w_cm": 244,
+     "price": 44999
+    }
+   ]
+  },
+  {
+   "id": "medallion-rug-ivory",
+   "name": "Sample Medallion Rug",
+   "category": "Hand knotted",
+   "color": "Ivory",
+   "hex": "#e8dfcb",
+   "image": "rugs/medallion-rug-ivory.jpg",
+   "url": "rug-kilim.html?rug=medallion-rug-ivory",
+   "sizes": [
+    {
+     "label": "4 × 6 ft",
+     "l_cm": 183,
+     "w_cm": 122,
+     "price": 14999
+    },
+    {
+     "label": "5 × 8 ft",
+     "l_cm": 244,
+     "w_cm": 152,
+     "price": 22999
+    },
+    {
+     "label": "6 × 9 ft",
+     "l_cm": 274,
+     "w_cm": 183,
+     "price": 29999
+    },
+    {
+     "label": "8 × 10 ft",
+     "l_cm": 305,
+     "w_cm": 244,
+     "price": 44999
+    }
+   ]
+  },
+  {
+   "id": "checks-rug-grey",
+   "name": "Sample Checks Rug",
+   "category": "Hand loom",
+   "color": "Grey",
+   "hex": "#a9a9a6",
+   "image": "rugs/checks-rug-grey.jpg",
+   "url": "rug-kilim.html?rug=checks-rug-grey",
+   "sizes": [
+    {
+     "label": "4 × 6 ft",
+     "l_cm": 183,
+     "w_cm": 122,
+     "price": 3999
+    },
+    {
+     "label": "5 × 8 ft",
+     "l_cm": 244,
+     "w_cm": 152,
+     "price": 5999
+    },
+    {
+     "label": "6 × 9 ft",
+     "l_cm": 274,
+     "w_cm": 183,
+     "price": 7999
+    },
+    {
+     "label": "8 × 10 ft",
+     "l_cm": 305,
+     "w_cm": 244,
+     "price": 10999
+    }
+   ]
+  },
+  {
+   "id": "checks-rug-terracotta",
+   "name": "Sample Checks Rug",
+   "category": "Hand loom",
+   "color": "Terracotta",
+   "hex": "#c4704f",
+   "image": "rugs/checks-rug-terracotta.jpg",
+   "url": "rug-kilim.html?rug=checks-rug-terracotta",
+   "sizes": [
+    {
+     "label": "4 × 6 ft",
+     "l_cm": 183,
+     "w_cm": 122,
+     "price": 3999
+    },
+    {
+     "label": "5 × 8 ft",
+     "l_cm": 244,
+     "w_cm": 152,
+     "price": 5999
+    },
+    {
+     "label": "6 × 9 ft",
+     "l_cm": 274,
+     "w_cm": 183,
+     "price": 7999
+    },
+    {
+     "label": "8 × 10 ft",
+     "l_cm": 305,
+     "w_cm": 244,
+     "price": 10999
+    }
+   ]
+  },
+  {
+   "id": "plain-rug-sand",
+   "name": "Sample Plain Rug",
+   "category": "Hand loom",
+   "color": "Sand",
+   "hex": "#d2bf9e",
+   "image": "rugs/plain-rug-sand.jpg",
+   "url": "rug-kilim.html?rug=plain-rug-sand",
+   "sizes": [
+    {
+     "label": "4 × 6 ft",
+     "l_cm": 183,
+     "w_cm": 122,
+     "price": 3499
+    },
+    {
+     "label": "5 × 8 ft",
+     "l_cm": 244,
+     "w_cm": 152,
+     "price": 5499
+    },
+    {
+     "label": "6 × 9 ft",
+     "l_cm": 274,
+     "w_cm": 183,
+     "price": 7499
+    },
+    {
+     "label": "8 × 10 ft",
+     "l_cm": 305,
+     "w_cm": 244,
+     "price": 9999
+    }
+   ]
+  },
+  {
+   "id": "plain-rug-blue",
+   "name": "Sample Plain Rug",
+   "category": "Hand loom",
+   "color": "Blue",
+   "hex": "#7d95a8",
+   "image": "rugs/plain-rug-blue.jpg",
+   "url": "rug-kilim.html?rug=plain-rug-blue",
+   "sizes": [
+    {
+     "label": "4 × 6 ft",
+     "l_cm": 183,
+     "w_cm": 122,
+     "price": 3499
+    },
+    {
+     "label": "5 × 8 ft",
+     "l_cm": 244,
+     "w_cm": 152,
+     "price": 5499
+    },
+    {
+     "label": "6 × 9 ft",
+     "l_cm": 274,
+     "w_cm": 183,
+     "price": 7499
+    },
+    {
+     "label": "8 × 10 ft",
+     "l_cm": 305,
+     "w_cm": 244,
+     "price": 9999
+    }
+   ]
+  }
+ ]
+}

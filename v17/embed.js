@@ -245,7 +245,8 @@
   .g-optout{all:unset;cursor:pointer;color:#4a5351;text-decoration:underline}\
   .g-optout:focus-visible{outline:2px solid #b08642;outline-offset:2px}\
   .g-card.g-wide{max-width:760px}\
-  @media(min-width:900px){.g-card.g-wide{max-width:min(1240px,96vw)}.g-wide .g-place{display:grid;grid-template-columns:minmax(0,1fr) 280px;grid-template-rows:repeat(7,max-content) 1fr;column-gap:24px}.g-wide .g-pl{display:contents}.g-wide .g-place>*,.g-wide .g-pl>*{grid-column:2}.g-wide .g-pl>.p-stage{grid-column:1;grid-row:1/-1}.g-wide .g-place .g-keep{text-align:left}}\
+  .g-rug.g-wide .g-prod{display:none}\
+  @media(min-width:900px){.g-card.g-rug{max-width:940px}.g-card.g-rug.g-wide{max-width:min(1500px,97vw);max-height:97vh}}\
   .g-keep{font-size:12px;color:#4a5351;margin-top:8px;text-align:center}\
   .g-bar{height:6px;border-radius:3px;background:#e6ebe9;overflow:hidden;max-width:240px;margin:12px auto 0}\
   .g-bar i{display:block;height:100%;width:0;background:#1f2d2b;transition:width .2s}\
@@ -456,7 +457,7 @@
     if (isDesktop() && !RUG) $('.g-phone').style.display = 'inline-block'
     if (RUG) rugOpen()
   }
-  function close() { ov.classList.remove('open') }
+  function close() { ov.classList.remove('open'); if (RUG && rugMod) rugMod.then(function (s) { s.close() }).catch(function () {}) }
   btn.addEventListener('click', open)
   $('.g-x').addEventListener('click', close)
   ov.addEventListener('click', function (e) { if (e.target === ov) close() })
@@ -739,101 +740,49 @@
 
 
   // ---------------------------------------------------------------- v17: rugs, placed in the browser
-  var rugMod = null, rugRoom = null, rugUi = null, rugTex = null, rugSizes = []
+  var rugMod = null, rugUi = null, rugSizes = [], rugCorners = null
   if (RUG) {
     try { rugSizes = JSON.parse(script.getAttribute('data-rug-sizes') || '[]') } catch (e) {}
-    rugSizes = rugSizes.filter(function (s) { return s && s.l_cm > 0 && s.w_cm > 0 }).map(function (s) {
-      return { label: String(s.label || (s.w_cm + ' × ' + s.l_cm + ' cm')), l: Math.max(s.l_cm, s.w_cm) / 100, w: Math.min(s.l_cm, s.w_cm) / 100, price: s.price } })
-    if (!rugSizes.length) rugSizes = [{ label: '5 × 8 ft', l: 2.44, w: 1.52 }]
+    rugSizes = rugSizes.filter(function (s) { return s && s.l_cm > 0 && s.w_cm > 0 })
+    if (!rugSizes.length) rugSizes = [{ label: '5 × 8 ft', l_cm: 244, w_cm: 152 }]
+    rugCorners = (script.getAttribute('data-rug-corners') || '').split(';').map(function (p) { return p.split(',').map(Number) }).filter(function (p) { return p.length === 2 && p[0] >= 0 && p[1] >= 0 })
+    $('.g-card').classList.add('g-rug')
     $('.g-addlook').style.display = 'none'; $('.g-cnote').style.display = 'none'
     genBtn.textContent = 'Place it in my room'
     var keep = document.createElement('div'); keep.className = 'g-keep'
     keep.textContent = 'Your photo stays on this device. Nothing is uploaded.'
     genBtn.parentNode.insertBefore(keep, genBtn.nextSibling)
   }
+  // The whole rug studio (catalogue, saved rooms, phone hand-off, share) lives in engine/studio.js.
   function rugEngine () {
-    if (!rugMod) { rugMod = import(BASE + 'engine/place.js').then(function (m) { m.preload(); return m }); rugMod.catch(function () { rugMod = null }) }
+    if (!rugMod) {
+      rugMod = import(BASE + 'engine/studio.js').then(function (m) {
+        var lm = $('.g-loadmsg')
+        return m.create({
+          $: $, root: root, show: show, product: product, sizes: rugSizes, id: script.getAttribute('data-rug-id') || '',
+          image: script.getAttribute('data-rug-image') || product.image_url, corners: rugCorners, catalogUrl: script.getAttribute('data-rug-catalog') || '',
+          money: money, track: track, tagCart: tagCart, prepPhoto: prepPhoto, key: cfg.key, endpoint: cfg.endpoint.replace(/embed-render.*$/, 'room-relay'),
+          phoneUrl: BASE + 'phone.html', qr: loadQrLib, desktop: isDesktop(), small: !isDesktop(), drop: dropEl, gen: genBtn, note: roomNote, fail: rugFail,
+          visible: function () { return ov.classList.contains('open') },
+          setRoom: function (url) { roomDataUrl = url; photoWarnings = []; prev.style.display = url ? 'block' : 'none'; if (url) prev.src = url; updateGen() },
+          busy: function (on) { inFlight = on; if (on) show('load') },
+          loading: function (pct) {
+            if (!lm.querySelector('.g-bar')) lm.innerHTML = '<div style="display:flex;justify-content:center;gap:16px;font-size:13px;margin-bottom:10px"><b>Prepare</b><b>Find the floor</b><b>Place the rug</b></div><span></span><div class="g-bar" style="display:none"><i></i></div>'
+            var on = pct !== null && pct < 100; lm.querySelector('.g-bar').style.display = on ? '' : 'none'; lm.querySelector('i').style.width = (pct || 0) + '%'
+            Array.prototype.forEach.call(lm.querySelectorAll('b'), function (b, i) { b.style.opacity = i <= (on || pct === null ? 0 : 1) ? 1 : 0.35 })
+            lm.querySelector('span').textContent = on ? 'Getting the room tool ready: ' + Math.round(pct || 0) + '%. This happens only the first time.' : 'Finding the floor in your photo…'
+          },
+          onUi: function (ui) { rugUi = ui; if (host.__gruha) host.__gruha.place = ui },
+          test: host.__gruha ? function (k, v) { host.__gruha[k] = v } : null,
+        })
+      }); rugMod.catch(function () { rugMod = null })
+    }
     return rugMod
   }
-  // The room is kept in this tab only (sessionStorage), so the next rug needs no second upload.
-  function rugStore () { try { sessionStorage.setItem('gruha_rug_room', JSON.stringify(rugRoom)) } catch (e) { try { sessionStorage.removeItem('gruha_rug_room') } catch (x) {} } }
-  function rugShow (note) {
-    roomDataUrl = rugRoom.url; prev.src = rugRoom.url; prev.style.display = 'block'
-    dropEl.innerHTML = '📷 Use a different photo'; dropEl.style.padding = '12px'
-    roomNote(note || ''); updateGen(); rugEngine()
-  }
-  function rugOpen () {
-    if (rugRoom) return
-    try { rugRoom = JSON.parse(sessionStorage.getItem('gruha_rug_room') || 'null') } catch (e) {}
-    if (rugRoom && rugRoom.url) rugShow('Your last room is ready.'); else rugRoom = null
-  }
-  function rugPhoto (f) {
-    var fr = new FileReader()
-    fr.onload = function () {
-      rugEngine().then(function (m) {
-        var lens = m.lensFromExif(fr.result)
-        prepPhoto(f, function (dataUrl) {
-          rugRoom = { url: dataUrl, lens: lens, scale: null }; photoWarnings = []; rugStore(); rugShow()
-          try { genBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) } catch (e) {}
-        })
-      }).catch(rugFail)
-    }
-    fr.readAsArrayBuffer(f)
-  }
+  function rugOpen () { rugEngine().then(function (s) { return s.open() }).catch(function (e) { try { console.warn('[Gruha] rugs:', e && e.message) } catch (x) {} }) }
+  function rugPhoto (f) { rugEngine().then(function (s) { s.photo(f) }).catch(rugFail) }
   function rugFail (e) { inFlight = false; try { console.warn('[Gruha] place it:', e && e.message) } catch (x) {} ; $('.g-err').textContent = 'We couldn’t place the rug just now. Please try again.'; $('.g-retry').style.display = ''; show('err') }
-  function rugPlace () {
-    if (!rugRoom) return
-    inFlight = true; show('load')
-    var lm = $('.g-loadmsg'); lm.innerHTML = '<span></span><div class="g-bar"><i></i></div>'
-    var tx = lm.querySelector('span'), bar = lm.querySelector('.g-bar'); tx.textContent = 'Finding the floor in your photo…'; bar.style.display = 'none'
-    var small = !isDesktop(), M
-    rugEngine().then(function (m) {
-      M = m
-      if (!rugTex) {
-        var c = (script.getAttribute('data-rug-corners') || '').split(';').map(function (p) { return p.split(',').map(Number) }).filter(function (p) { return p.length === 2 && p[0] >= 0 && p[1] >= 0 })
-        rugTex = m.loadImage(script.getAttribute('data-rug-image') || product.image_url, true).then(function (i) { return m.makeTexture(i, c.length === 4 ? c : null) }); rugTex.catch(function () { rugTex = null })
-      }
-      return m.loadImage(rugRoom.url)
-    }).then(function (img) {
-      return Promise.all([rugTex, M.readRoom(img, rugRoom.lens, small, function (pct) {
-        bar.style.display = pct < 100 ? '' : 'none'; bar.firstChild.style.width = pct + '%'
-        tx.textContent = pct < 100 ? 'Getting the room tool ready: ' + Math.round(pct || 0) + '%. This happens only the first time.' : 'Finding the floor in your photo…'
-      })])
-    }).then(function (r) {
-      if (!r[1].room.ok) {
-        inFlight = false; show('upload')
-        roomNote('We couldn’t find the floor in this photo. Try one that shows more of the floor and a wall.'); return
-      }
-      show('place')
-      var box = $('.g-place'); box.innerHTML = '<div class="g-pl"></div><div class="g-quote"></div><div class="g-actions"><a class="g-buy" target="_blank" rel="noopener">Buy now</a><button class="g-wa" type="button">Share on WhatsApp</button><a class="g-dl" href="#">Download</a></div><button class="g-link g-other" type="button">↻ Try another room</button><div class="g-keep">Your photo stays on this device. Nothing is uploaded.</div>'
-      var priceOf = function (s) { return s.price != null ? s.price : product.price_inr }, now = rugSizes[0], chosen = [now]
-      var quote = box.querySelector('.g-quote'), act = box.querySelector('.g-actions'), buy = box.querySelector('.g-buy')
-      if (product.buy_link) buy.href = product.buy_link; else buy.style.display = 'none'
-      buy.addEventListener('click', function () { track('buy') })
-      box.querySelector('.g-other').addEventListener('click', function () { rugRoom = null; roomDataUrl = null; prev.style.display = 'none'; roomNote(''); updateGen(); show('upload'); fileInput.value = '' })
-      var file = function () { return rugUi.toBlob().then(function (b) { return new File([b], 'gruha-rug-in-my-room.jpg', { type: 'image/jpeg' }) }) }
-      box.querySelector('.g-dl').addEventListener('click', function (e) {
-        e.preventDefault(); file().then(function (f) { var a = document.createElement('a'), u = URL.createObjectURL(f); a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u) }, 10000) })
-      })
-      box.querySelector('.g-wa').addEventListener('click', function () {
-        track('share')
-        var msg = 'Check out the ' + product.name + ' (' + chosen.map(function (c) { return c.label }).join(' + ') + ') in my room, ' + money(chosen.reduce(function (n, c) { return n + (Number(priceOf(c)) || 0) }, 0)) + (product.buy_link ? '  ' + product.buy_link : '')
-        var fb = function () { window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank') }
-        file().then(function (f) { if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], text: msg }).catch(function (e) { if (!e || e.name !== 'AbortError') fb() }); else fb() }).catch(fb)
-      })
-      return M.mount({
-        el: box.querySelector('.g-pl'), roomUrl: rugRoom.url, tex: r[0], sizes: rugSizes, room: r[1].room, mask: r[1].mask, scale: rugRoom.scale, small: small,
-        onSize: function (s, i, all) {
-          now = s; chosen = all && all.length ? all : [s]; quote.innerHTML = ''; var many = chosen.length > 1, sum = 0
-          var row = function (cls, a, b) { var d = document.createElement('div'); d.className = cls; if (!many) d.style.cssText = 'border:0;margin:0;padding:0;gap:12px'; d.innerHTML = '<span></span><span></span>'; d.firstChild.textContent = a; d.lastChild.textContent = b; quote.appendChild(d) }
-          chosen.forEach(function (c) { sum += Number(priceOf(c)) || 0; row(many ? 'g-row' : 'g-tot', product.name + ', ' + c.label, priceOf(c) ? money(priceOf(c)) : '') })
-          if (many) row('g-tot', 'Total', sum ? money(sum) : '')
-        },
-        onScale: function (v) { rugRoom.scale = v; rugStore() },
-        onMode: function (on) { act.style.display = quote.style.display = on ? 'none' : '' },
-      }).then(function (ui) { rugUi = ui; inFlight = false; tagCart([product.name]); if (host.__gruha) host.__gruha.place = ui })
-    }).catch(rugFail)
-  }
+  function rugPlace () { inFlight = true; rugEngine().then(function (s) { return s.place() }).catch(rugFail) }
 
   var lastRenderUrl = null
 

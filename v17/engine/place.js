@@ -47,7 +47,8 @@ export function lensFromExif (buf) {
 
 /* Flat rug picture -> mip levels. corners (fractions, clockwise from the rug's top-left) straighten an angled photo. */
 export function makeTexture (img, corners) {
-  const W = img.naturalWidth, H = img.naturalHeight, src = canvas(W, H).getContext('2d', { willReadFrequently: true }); src.drawImage(img, 0, 0)
+  const up = !corners && img.naturalHeight > img.naturalWidth, W = up ? img.naturalHeight : img.naturalWidth, H = up ? img.naturalWidth : img.naturalHeight, src = canvas(W, H).getContext('2d', { willReadFrequently: true })
+  if (up) { src.translate(W, 0); src.rotate(Math.PI / 2); src.drawImage(img, 0, 0); src.setTransform(1, 0, 0, 1, 0, 0) } else src.drawImage(img, 0, 0)
   let w, h, d
   if (corners) {
     const S = src.getImageData(0, 0, W, H).data, q = corners.map(p => [p[0] * W, p[1] * H]), L = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1])
@@ -60,7 +61,7 @@ export function makeTexture (img, corners) {
       for (let c = 0; c < 3; c++) d[i + c] = (S[j + c] * (1 - fx) + S[j + 4 + c] * fx) * (1 - fy) + (S[j + W * 4 + c] * (1 - fx) + S[j + W * 4 + 4 + c] * fx) * fy
       d[i + 3] = 255
     }
-  } else { const k = Math.min(1, 1400 / Math.max(W, H)); w = Math.round(W * k); h = Math.round(H * k); const c = canvas(w, h).getContext('2d', { willReadFrequently: true }); c.imageSmoothingQuality = 'high'; c.drawImage(img, 0, 0, w, h); d = c.getImageData(0, 0, w, h).data }
+  } else { const k = Math.min(1, 1400 / Math.max(W, H)); w = Math.round(W * k); h = Math.round(H * k); const c = canvas(w, h).getContext('2d', { willReadFrequently: true }); c.imageSmoothingQuality = 'high'; c.drawImage(src.canvas, 0, 0, w, h); d = c.getImageData(0, 0, w, h).data }
   const mips = [{ w, h, d }]
   while (w > 8 && h > 8) { const p = mips[mips.length - 1], nw = w >> 1, nh = h >> 1, n = new Uint8ClampedArray(nw * nh * 4); for (let y = 0; y < nh; y++) for (let x = 0; x < nw; x++) for (let c = 0; c < 4; c++) { const j = (y * 2 * w + x * 2) * 4 + c; n[(y * nw + x) * 4 + c] = (p.d[j] + p.d[j + 4] + p.d[j + w * 4] + p.d[j + w * 4 + 4]) / 4 } mips.push({ w: nw, h: nh, d: n }); w = nw; h = nh }
   return mips
@@ -111,9 +112,9 @@ export class Scene {
   }
   setScale (camH) { const k = camH / this.camH; for (const it of [this, ...this.others]) it.pos = [it.pos[0] * k, it.pos[1] * k]; this.camH = camH }
   draw () {
-    const { w, h, vis, light, camH, tex } = this, src = this.room.data, out = this.cx.createImageData(w, h), d = out.data; d.set(src)
-    if (tex && !this.gone) for (const it of [...this.others, this]) {
-      const ct = Math.cos(it.yaw), st = Math.sin(it.yaw), hl = it.L / 2, hw = it.Wd / 2, P = tex[0].w / it.L
+    const { w, h, vis, light, camH } = this, src = this.room.data, out = this.cx.createImageData(w, h), d = out.data; d.set(src)
+    if (!this.gone) for (const it of [...this.others, this]) {
+      const tex = it.tex; if (!tex) continue; const ct = Math.cos(it.yaw), st = Math.sin(it.yaw), hl = it.L / 2, hw = it.Wd / 2, P = tex[0].w / it.L
       const q = this.outline(it), all = q.every(Boolean), xs = q.map(p => p && p[0]), ys = q.map(p => p && p[1]), x0 = all ? Math.max(0, Math.floor(Math.min(...xs)) - 2) : 0, x1 = all ? Math.min(w - 1, Math.ceil(Math.max(...xs)) + 2) : w - 1, y0 = all ? Math.max(0, Math.floor(Math.min(...ys)) - 2) : 0, y1 = all ? Math.min(h - 1, Math.ceil(Math.max(...ys)) + 2) : h - 1
       for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
         const i = y * w + x, al0 = vis[i]; if (al0 < .02) continue
@@ -144,6 +145,7 @@ const CSS = `.p-wrap{position:relative;border-radius:12px;overflow:hidden;backgr
 .p-pop{position:absolute;left:0;top:0;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;line-height:1.2;transition:opacity .12s}.p-pop.off{opacity:0;pointer-events:none}
 .p-bar,.p-rot{display:flex;align-items:center;gap:2px;background:rgba(24,30,29,.92);color:#fff;border-radius:11px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.25)}.p-bar button{all:unset;cursor:pointer;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 11px;border-radius:8px;font-size:12.5px;font-weight:600;color:#fff;white-space:nowrap}.p-bar button:hover,.p-bar button.on{background:rgba(255,255,255,.18)}.p-bar svg{width:17px;height:17px}
 .p-rot{position:relative;padding:5px 14px;margin-top:28px}.p-rot input{-webkit-appearance:none;appearance:none;width:210px;height:28px;margin:0;cursor:pointer;background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.6)) center/calc(100% - 16px) 3px no-repeat,repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px calc((100% - 2px)/8)) 8px 50%/calc(100% - 16px) 10px no-repeat}.p-rot input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)}.p-rot input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)}.p-deg{position:absolute;top:-27px;transform:translateX(-50%);background:rgba(24,30,29,.92);border-radius:6px;padding:4px 8px;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;pointer-events:none}
+.p-zpop{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:8px;background:#fff;border-radius:11px;padding:4px 8px;box-shadow:0 4px 16px rgba(0,0,0,.28);line-height:1}.p-zpop button{all:unset;cursor:pointer;width:32px;height:32px;text-align:center;font-size:20px;color:#1f2d2b;border-radius:8px}.p-zpop button:hover{background:#f0f3f2}.p-zpop input{width:150px;accent-color:#1f2d2b;margin:0}
 .p-back{all:unset;cursor:pointer;position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:#1f2d2b;font-size:14px;font-weight:700;line-height:1.3;padding:11px 18px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.3);white-space:nowrap}.p-back:focus-visible{outline:2px solid #b08642;outline-offset:2px}.p-lab .p-reset{all:unset;cursor:pointer;float:right;color:#1f2d2b;font-weight:600;text-decoration:underline}.p-lab .p-reset:focus-visible{outline:2px solid #b08642;outline-offset:2px}
 .p-tools button:focus-visible,.p-bar button:focus-visible,.p-rot input:focus-visible,.p-cmp:focus-visible{outline:2px solid #e6bd6c;outline-offset:2px}
 .p-cmp{position:absolute;inset:0;z-index:3;cursor:ew-resize;touch-action:none}.p-cmp img{pointer-events:none;-webkit-user-drag:none;position:absolute;inset:0;width:100%;height:100%;display:block}.p-cmp i{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 5px rgba(0,0,0,.5)}.p-cmp i:after{content:'↔';position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:#fff;color:#1f2d2b;font:700 17px/34px sans-serif;text-align:center;box-shadow:0 1px 6px rgba(0,0,0,.4)}
@@ -161,40 +163,51 @@ const feet = m => { const i = Math.round(m / .0254), f = Math.floor(i / 12); ret
 
 /* opts: el, roomUrl, tex (mips), sizes [{label,l,w}] in metres, room+mask from readRoom, scale, small, onSize, onScale */
 export async function mount (o) {
-  const el = o.el, sizes = o.sizes, img = await loadImage(o.roomUrl)
+  const el = o.el, img = await loadImage(o.roomUrl)
   const ic = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'
-  el.innerHTML = '<style>' + CSS + '</style><div class="p-stage"><div class="p-tools"><button type="button" class="p-compare" aria-pressed="false">' + ic('<path d="M12 3v18M4 6h4M4 6v12h4M20 6h-4M20 6v12h-4"/>') + 'Compare</button><button type="button" class="p-zoom">' + ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/>') + '<span>Zoom</span></button><button type="button" class="p-scale">' + ic('<path d="M3 15L15 3l6 6L9 21zM7 11l2 2M11 7l2 2"/>') + 'Set room scale</button></div>' +
-    '<div class="p-wrap"><div class="p-view"><div class="p-in"><canvas role="img" tabindex="0" aria-label="Your room with the rug placed on the floor. Use the arrow keys to move the rug."></canvas><svg></svg><div class="p-est" style="display:none"></div>' +
+  el.innerHTML = '<style>' + CSS + '</style><div class="p-stage"><div class="p-tools"><button type="button" class="p-compare" aria-pressed="false">' + ic('<path d="M12 3v18M4 6h4M4 6v12h4M20 6h-4M20 6v12h-4"/>') + 'Compare</button><button type="button" class="p-zoom" aria-expanded="false">' + ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/>') + '<span>Zoom</span></button><button type="button" class="p-scale">' + ic('<path d="M3 15L15 3l6 6L9 21zM7 11l2 2M11 7l2 2"/>') + 'Set room scale</button></div>' +
+    '<div class="p-wrap"><div class="p-zpop" style="display:none"><button type="button" class="p-zm" aria-label="Zoom out">−</button><input class="p-zr" type="range" min="1" max="3" step="0.05" value="1" aria-label="Zoom"><button type="button" class="p-zp" aria-label="Zoom in">+</button></div><div class="p-view"><div class="p-in"><canvas role="img" tabindex="0" aria-label="Your room with the rug placed on the floor. Use the arrow keys to move the rug."></canvas><svg></svg><div class="p-est" style="display:none"></div>' +
     '<div class="p-pop off"><div class="p-rot" style="display:none"><input type="range" min="-180" max="180" step="1" aria-label="Turn the rug"><span class="p-deg"></span></div><div class="p-bar"><button type="button" class="p-rotate" aria-expanded="false">' + ic('<path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v4.500h-4.500"/>') + 'Rotate</button><button type="button" class="p-copy">' + ic('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V4h11v1"/>') + 'Copy</button><button type="button" class="p-remove">' + ic('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>') + 'Remove</button></div></div><button type="button" class="p-back" style="display:none">+ Add the rug back</button>' +
     '<div class="p-cmp" style="display:none" tabindex="0" role="slider" aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100"><img alt="" draggable="false"><i></i><span style="left:9px">Before</span><span style="right:9px">With the rug</span></div></div></div><div class="p-tip">Drag the rug to move it, the round handle to turn it</div></div></div>' +
-    '<div class="p-main"><div class="p-lab">Size<button type="button" class="p-reset">Reset position</button></div><div class="p-sizes">' + sizes.map((s, i) => '<button type="button" class="p-s" data-i="' + i + '"></button>').join('') + '</div>' +
+    '<div class="p-side"><div class="p-main"><div class="p-lab">Size<button type="button" class="p-reset">Reset position</button></div><div class="p-sizes"></div>' +
     '<div class="p-size"><span class="p-note"></span> <button type="button" class="p-meas"></button></div></div>' +
     '<div class="p-m" style="display:none"><b>Set the size from your room</b><p class="p-help"></p><div class="p-kinds"><button type="button" class="p-s" data-k="door">Door</button><button type="button" class="p-s" data-k="tile">Floor tile</button><button type="button" class="p-s" data-k="floor">Anything on the floor</button></div>' +
-    '<label class="p-read" style="display:block">Its real length <input type="number" min="1" step="any" inputmode="decimal"> <select aria-label="Unit"><option value="0.3048">ft</option><option value="0.0254">in</option><option value="0.01">cm</option></select></label><div class="p-read p-now" aria-live="polite"></div><button type="button" class="p-go">Use this size</button><button type="button" class="p-lnk p-cancel">Cancel</button></div>'
+    '<label class="p-read" style="display:block">Its real length <input type="number" min="1" step="any" inputmode="decimal"> <select aria-label="Unit"><option value="0.3048">ft</option><option value="0.0254">in</option><option value="0.01">cm</option></select></label><div class="p-read p-now" aria-live="polite"></div><button type="button" class="p-go">Use this size</button><button type="button" class="p-lnk p-cancel">Cancel</button></div></div>'
   const $ = s => el.querySelector(s), cv = $('canvas'), svg = $('.p-in>svg'), sc = new Scene(cv, img, o.room, o.mask, o.small ? 1000 : 1280)
-  sc.tex = o.tex
-  Array.prototype.forEach.call(el.querySelectorAll('.p-sizes .p-s'), (b, i) => { b.textContent = sizes[i].label; b.onclick = () => setSize(i) })
+  let prod = o.product; sc.tex = o.tex
+  function chips () { const box = $('.p-sizes'); box.textContent = ''; prod.sizes.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'p-s'; b.textContent = s.label; b.onclick = () => setSize(i); box.appendChild(b) }) }
   const wide = !o.small && innerWidth >= 900, ratio = (sc.w / sc.h).toFixed(4), view = $('.p-view'), inn = $('.p-in'), pop = $('.p-pop')
-  $('.p-wrap').style.cssText = 'margin:0 auto;aspect-ratio:' + ratio + ';max-width:calc(' + (wide ? 70 : 60) + 'vh * ' + ratio + ')'; $('.p-tools').style.maxWidth = $('.p-wrap').style.maxWidth
+  $('.p-wrap').style.cssText = 'margin:0 auto;aspect-ratio:' + ratio + ';max-width:calc(' + (wide ? 74 : 60) + 'vh * ' + ratio + ')'; $('.p-tools').style.maxWidth = $('.p-wrap').style.maxWidth
   svg.setAttribute('viewBox', '0 0 ' + sc.w + ' ' + sc.h)
-  let cur = 0, dirty = false, scaled = !!o.scale, rot0 = sc.yaw, turn = 0, mode = null, pts = null, kind = 'door', sel = true, zoom = 1, busy = false, knob = null, knobAt = -1, home = null
+  let cur = 0, dirty = false, scaled = !!o.scale, rot0 = sc.yaw, turn = 0, mode = null, pts = null, kind = 'door', sel = true, zoom = 1, busy = false, knob = null, knobAt = -1, home = null, lines = true
   if (o.scale) sc.camH = o.scale
-  const draw = () => { if (dirty) return; dirty = true; requestAnimationFrame(() => { dirty = false; sc.draw(); over() }) }
-  const slider = $('input[type=range]')
+  const draw = () => { if (dirty) return; dirty = true; requestAnimationFrame(() => { dirty = false; sc.draw(); over(); if (o.onDraw) o.onDraw() }) }
+  const slider = $('.p-rot input')
   function setTurn (deg) { deg = Math.round(((deg + 180) % 360 + 360) % 360 - 180); if (deg === -180) deg = 180; turn = deg; slider.value = deg; $('.p-deg').textContent = deg + '°'; $('.p-deg').style.left = 'calc(' + (deg + 180) / 3.6 + '% + ' + (22 - (deg + 180) * 44 / 360).toFixed(1) + 'px)'; sc.yaw = rot0 + deg * Math.PI / 180; draw() }
-  function setSize (i) { cur = i; sc.L = sizes[i].l; sc.Wd = sizes[i].w; Array.prototype.forEach.call(el.querySelectorAll('.p-sizes .p-s'), (b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i) }); if (sc.gone) { sc.gone = false; sel = true; $('.p-back').style.display = 'none' } draw(); tell() }
-  // More than one rug: the selected one lives in the scene itself, the rest wait in sc.others
-  function tell () { if (o.onSize) o.onSize(sizes[cur], cur, sc.gone ? [] : [...sc.others.map(s => sizes[s.cur]), sizes[cur]]) }
-  const stash = () => ({ pos: sc.pos.slice(), yaw: sc.yaw, L: sc.L, Wd: sc.Wd, cur, turn, rot0, home })
-  function load (s) { sc.pos = s.pos; rot0 = s.rot0; home = s.home; setSize(s.cur); setTurn(s.turn) }
-  function copy () {
-    if (sc.gone || sc.others.length > 4) return
-    const from = stash(); sc.others.push(from); let best = [-1, from.pos]
-    for (const [x, y] of [[1, 0], [-1, 0], [0, -1], [0, 1]]) { sc.pos = sc.world(x * (sc.L + .15), y * (sc.Wd + .15), from); const s = sc.seen(); if (s > best[0]) best = [s, sc.pos] }
-    if (best[0] < .35) best[1] = [from.pos[0] + .35, from.pos[1] - .2]
-    sc.pos = best[1]; home = sc.pos.slice(); home.cam = sc.camH; sel = true; openRot(false); draw(); tell()
+  function setSize (i) {
+    cur = Math.max(0, Math.min(prod.sizes.length - 1, i || 0)); sc.L = prod.sizes[cur].l; sc.Wd = prod.sizes[cur].w; chips()
+    Array.prototype.forEach.call(el.querySelectorAll('.p-sizes .p-s'), (b, k) => { b.classList.toggle('on', k === cur); b.setAttribute('aria-pressed', k === cur) })
+    if (sc.gone) { sc.gone = false; sel = true; $('.p-back').style.display = 'none' } draw(); tell()
   }
+  // More than one rug: the selected one lives in the scene itself, the rest wait in sc.others
+  let quiet = false; const list = () => sc.gone ? [] : [...sc.others.map(s => ({ p: s.p, size: s.cur })), { p: prod, size: cur, active: true }]
+  function tell () { if (!quiet && o.onChange) o.onChange(list()) }
+  const batch = f => { quiet = true; try { f() } finally { quiet = false } tell() }
+  const stash = () => ({ pos: sc.pos.slice(), yaw: sc.yaw, L: sc.L, Wd: sc.Wd, cur, turn, rot0, home, p: prod, tex: sc.tex })
+  function load (s) { batch(() => { sc.pos = s.pos.slice(); rot0 = s.rot0; home = s.home; prod = s.p; sc.tex = s.tex; setSize(s.cur); setTurn(s.turn) }) }
+  function swap (i) { const [s] = sc.others.splice(i, 1); sc.others.push(stash()); sel = true; if (o.onPick) o.onPick(); load(s) }
+  function add (p, tex, size) {
+    if (sc.others.length > 4) return false
+    if (sc.gone) { batch(() => { prod = p; sc.tex = tex; setSize(size); $('.p-reset').onclick() }); return true }
+    const from = stash(); sc.others.push(from); prod = p; sc.tex = tex; batch(() => setSize(size)); let best = [-1, from.pos]
+    const dx = (from.L + sc.L) / 2 + .15, dy = (from.Wd + sc.Wd) / 2 + .15
+    for (const [x, y] of [[1, 0], [-1, 0], [0, -1], [0, 1]]) { sc.pos = sc.world(x * dx, y * dy, from); const s = sc.seen(); if (s > best[0]) best = [s, sc.pos] }
+    if (best[0] < .35) best[1] = [from.pos[0] + .35, from.pos[1] - .2]
+    sc.pos = best[1]; home = { pos: sc.pos.slice(), cam: sc.camH }; sel = true; openRot(false); draw(); return true
+  }
+  function replace (p, tex, size) { if (sc.gone) return add(p, tex, size); sel = true; batch(() => { prod = p; sc.tex = tex; setSize(size) }); return true }
   function remove () { if (sc.gone) return; openRot(false); if (sc.others.length) { sel = true; load(sc.others.pop()) } else { sc.gone = true; $('.p-back').style.display = ''; draw(); tell() } }
+  function removeAt (i) { if (i >= sc.others.length) return remove(); sc.others.splice(i, 1); draw(); tell() }
   function note () { $('.p-note').textContent = scaled ? 'Size set from your room.' : o.room.sure ? 'Size is estimated from your photo.' : 'Size is a rough estimate for this photo.'; $('.p-meas').textContent = scaled ? 'Set it again' : 'Make it more exact' }
   // measuring: two handles on something whose length is known
   const R = () => 13 * sc.w / (cv.clientWidth || sc.w)
@@ -215,7 +228,7 @@ export async function mount (o) {
     if (!(busy && knobAt >= 0)) { let best = -1e9; knobAt = -1; spots.forEach((p, i) => { if (inside(p)) { const s = p[1] - (i > 3 ? sc.h * .12 : 0); if (s > best) { best = s; knobAt = i } } }) }
     if (knobAt >= 0 && spots[knobAt]) knob = [Math.max(pad, Math.min(sc.w - pad, spots[knobAt][0])), Math.max(pad, Math.min(sc.h - pad, spots[knobAt][1]))]
     const line = q.map(p => p.map(v => v.toFixed(1)).join(',')).join(' '), k = r * .5
-    svg.innerHTML = `<polygon points="${line}" fill="none" stroke="rgba(24,30,29,.45)" stroke-width="${r / 3.2}" stroke-linejoin="round"/><polygon points="${line}" fill="none" stroke="#fff" stroke-width="${r / 6}" stroke-linejoin="round"/>` + (knob ? `<g transform="translate(${knob[0]},${knob[1]})"><circle r="${r}" fill="#fff" stroke="#1f2d2b" stroke-width="${r / 8}"/><path d="M${k} 0A${k} ${k} 0 1 1 ${k * .5} ${-k * .87}M${k * .62} ${-k * 1.35}L${k * .5} ${-k * .87}L${0} ${-k * .75}" fill="none" stroke="#1f2d2b" stroke-width="${r / 6}" stroke-linecap="round" stroke-linejoin="round"/></g>` : '')
+    svg.innerHTML = (lines ? `<polygon points="${line}" fill="none" stroke="rgba(24,30,29,.45)" stroke-width="${r / 3.2}" stroke-linejoin="round"/><polygon points="${line}" fill="none" stroke="#fff" stroke-width="${r / 6}" stroke-linejoin="round"/>` : '') + (knob ? `<g transform="translate(${knob[0]},${knob[1]})"><circle r="${r}" fill="#fff" stroke="#1f2d2b" stroke-width="${r / 8}"/><path d="M${k} 0A${k} ${k} 0 1 1 ${k * .5} ${-k * .87}M${k * .62} ${-k * 1.35}L${k * .5} ${-k * .87}L${0} ${-k * .75}" fill="none" stroke="#1f2d2b" stroke-width="${r / 6}" stroke-linecap="round" stroke-linejoin="round"/></g>` : '')
     pop.classList.toggle('off', busy); if (busy) return
     const f = cv.clientWidth / sc.w, xs = q.map(p => Math.max(0, Math.min(sc.w, p[0])) * f), top = Math.max(0, Math.min(...q.map(p => p[1]))) * f, bw = pop.offsetWidth, bh = pop.offsetHeight, L = view.scrollLeft, T = view.scrollTop
     pop.style.left = Math.max(L + 6, Math.min(L + view.clientWidth - bw - 6, (Math.min(...xs) + Math.max(...xs)) / 2 - bw / 2)) + 'px'; 
@@ -224,13 +237,16 @@ export async function mount (o) {
   }
   function openRot (on) { pop.classList.toggle('rot', on); $('.p-rot').style.display = on ? '' : 'none'; $('.p-rotate').classList.toggle('on', on); $('.p-rotate').setAttribute('aria-expanded', on); over() }
   $('.p-rotate').onclick = () => openRot($('.p-rot').style.display === 'none')
-  $('.p-copy').onclick = copy; $('.p-remove').onclick = remove; $('.p-back').onclick = () => { setSize(cur); $('.p-reset').onclick() }
-  $('.p-reset').onclick = () => { if (sc.gone) return; sc.pos = home ? home.map(v => v * sc.camH / home.cam) : sc.pos; setTurn(0) }
+  $('.p-copy').onclick = () => add(prod, sc.tex, cur); $('.p-remove').onclick = remove; $('.p-back').onclick = () => { if (o.onPick) o.onPick(); setSize(cur); $('.p-reset').onclick() }
+  $('.p-reset').onclick = () => { if (sc.gone) return; sc.pos = home ? home.pos.map(v => v * sc.camH / home.cam) : sc.pos; setTurn(0) }
   function setZoom (z) {
-    zoom = z; view.classList.toggle('z', z > 1); inn.style.width = z * 100 + '%'; $('.p-zoom').classList.toggle('on', z > 1); $('.p-zoom span').textContent = z > 1 ? 'Zoom ' + z + '×' : 'Zoom'
-    const q = toPhoto(sc.g, sc.camH, sc.pos[0], sc.pos[1]) || [sc.w / 2, sc.h / 2], f = cv.clientWidth / sc.w; view.scrollLeft = q[0] * f - view.clientWidth / 2; view.scrollTop = q[1] * f - view.clientHeight / 2; over()
+    z = Math.max(1, Math.min(3, z)); const f0 = cv.clientWidth / sc.w, c = zoom > 1 ? [(view.scrollLeft + view.clientWidth / 2) / f0, (view.scrollTop + view.clientHeight / 2) / f0] : (!sc.gone && toPhoto(sc.g, sc.camH, sc.pos[0], sc.pos[1])) || [sc.w / 2, sc.h / 2]
+    zoom = z; view.classList.toggle('z', z > 1); inn.style.width = z * 100 + '%'; $('.p-zr').value = z; zoomLit()
+    const f = cv.clientWidth / sc.w; view.scrollLeft = c[0] * f - view.clientWidth / 2; view.scrollTop = c[1] * f - view.clientHeight / 2; over()
   }
-  $('.p-zoom').onclick = () => setZoom(zoom === 1 ? 1.5 : zoom === 1.5 ? 2.5 : 1)
+  const zoomOpen = () => $('.p-zpop').style.display !== 'none', zoomLit = () => { $('.p-zoom').classList.toggle('on', zoomOpen() || zoom > 1); $('.p-zoom').setAttribute('aria-expanded', zoomOpen()) }
+  $('.p-zoom').onclick = () => { $('.p-zpop').style.display = zoomOpen() ? 'none' : ''; $('.p-tip').style.display = 'none'; zoomLit() }
+  $('.p-zr').oninput = e => setZoom(Number(e.target.value)); $('.p-zm').onclick = () => setZoom(zoom - .25); $('.p-zp').onclick = () => setZoom(zoom + .25)
   view.addEventListener('scroll', () => { if (!busy) over() }, { passive: true })
   // Compare: the original photo slides over the result
   const cmp = $('.p-cmp'), split = v => { v = Math.max(0, Math.min(100, v)); cmp.dataset.v = v; cmp.querySelector('img').style.clipPath = 'inset(0 ' + (100 - v) + '% 0 0)'; cmp.querySelector('i').style.left = v + '%'; cmp.setAttribute('aria-valuenow', Math.round(v)) }
@@ -266,7 +282,7 @@ export async function mount (o) {
   cv.addEventListener('touchstart', e => { if (e.touches.length > 1 || grab(at(e.touches[0])) || other(at(e.touches[0])) >= 0) e.preventDefault() }, { passive: false })
   cv.addEventListener('pointerdown', e => {
     const p = at(e); fingers.set(e.pointerId, p); try { cv.setPointerCapture(e.pointerId) } catch (x) {}
-    if (fingers.size === 2 && mode !== 'measure') { const [a, b] = [...fingers.values()]; twist = { a: Math.atan2(b[1] - a[1], b[0] - a[0]), t: turn }; held = null; busy = true } else { held = grab(p); if (!held) { const i = other(p); if (i >= 0) { const [s] = sc.others.splice(i, 1); sc.others.push(stash()); load(s); held = grab(p) } } }
+    if (fingers.size === 2 && mode !== 'measure') { const [a, b] = [...fingers.values()]; twist = { a: Math.atan2(b[1] - a[1], b[0] - a[0]), t: turn }; held = null; busy = true } else { held = grab(p); if (!held) { const i = other(p); if (i >= 0) { swap(i); held = grab(p) } } }
     if (mode !== 'measure') { const on = !!held || !!twist; if (on) sel = true; busy = on; off = on ? null : [e.clientX, e.clientY]; if (!on && zoom > 1 && e.pointerType === 'mouse') held = { pan: [e.clientX + view.scrollLeft, e.clientY + view.scrollTop] }; over() }
     if (held) { cv.style.cursor = 'grabbing'; $('.p-tip').style.display = 'none' }
   })
@@ -283,8 +299,11 @@ export async function mount (o) {
   const up = e => { fingers.delete(e.pointerId); if (off && e.type === 'pointerup' && Math.hypot(e.clientX - off[0], e.clientY - off[1]) < 6) { sel = false; over() } off = null; if (fingers.size < 2) twist = null; held = null; cv.style.cursor = 'default'; if (!fingers.size && busy) { busy = false; over() } }
   cv.addEventListener('keydown', e => { const d = { ArrowLeft: [-.1, 0], ArrowRight: [.1, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[e.key]; if (e.key === 'Delete' && !mode && sel) { e.preventDefault(); return remove() } if (d && !mode && !sc.gone) { e.preventDefault(); sc.pos = [sc.pos[0] + d[0], sc.pos[1] + d[1]]; sel = true; draw() } })
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up)
-  setSize(Math.max(0, o.start || 0)); if (sc.w && Math.abs(rot0) > Math.PI / 4) rot0 = 0
-  setTurn(0); { const y = sc.yaw; let best = [-1, 0]; for (const t of [0, 90]) { sc.yaw = rot0 + t * Math.PI / 180; sc.autoPlace(); const s = sc.seen() + (t ? 0 : .12); if (s > best[0]) best = [s, t] } rot0 += best[1] * Math.PI / 180; setTurn(0); sc.autoPlace(); home = sc.pos.slice(); home.cam = sc.camH }
+  setSize(o.start || 0); if (sc.w && Math.abs(rot0) > Math.PI / 4) rot0 = 0
+  setTurn(0); { const y = sc.yaw; let best = [-1, 0]; for (const t of [0, 90]) { sc.yaw = rot0 + t * Math.PI / 180; sc.autoPlace(); const s = sc.seen() + (t ? 0 : .12); if (s > best[0]) best = [s, t] } rot0 += best[1] * Math.PI / 180; setTurn(0); sc.autoPlace(); home = { pos: sc.pos.slice(), cam: sc.camH } }
+  if (o.items && o.items.length) { sc.others = o.items.slice(0, -1).map(s => ({ ...s, pos: s.pos.slice(), yaw: s.rot0 + s.turn * Math.PI / 180, L: s.p.sizes[s.cur].l, Wd: s.p.sizes[s.cur].w })); load(o.items[o.items.length - 1]) }
   note(); draw()
-  return { scene: sc, measure, state: () => ({ pos: sc.pos.slice(), turn, size: cur, camH: sc.camH, seen: sc.seen(), sure: o.room.sure, pitch: o.room.pitch, mode, pts, yaw0: rot0, knob, zoom, sel, rugs: sc.gone ? 0 : 1 + sc.others.length }), toBlob: () => new Promise(r => { sc.draw(); cv.toBlob(r, 'image/jpeg', .93) }) }
+  return { scene: sc, measure, compare, add, replace, removeAt, list, select: i => { if (i < sc.others.length) swap(i); else { sel = true; over() } }, size: setSize, outlines: v => { if (v !== undefined) { lines = v; over() } return lines }, redraw: over,
+    snapshot: () => ({ camH: sc.camH, items: sc.gone ? [] : [...sc.others, stash()].map(s => ({ pid: s.p.id, cur: s.cur, pos: s.pos.slice(), rot0: s.rot0, turn: s.turn, home: s.home })) }),
+    state: () => ({ pos: sc.pos.slice(), turn, size: cur, camH: sc.camH, seen: sc.seen(), sure: o.room.sure, pitch: o.room.pitch, mode, pts, yaw0: rot0, knob, zoom, sel, rugs: sc.gone ? 0 : 1 + sc.others.length }), toBlob: () => new Promise(r => { sc.draw(); cv.toBlob(r, 'image/jpeg', .93) }) }
 }

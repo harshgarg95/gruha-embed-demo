@@ -33,7 +33,7 @@ nav{font-size:13px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
 .pdp{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start;padding-top:16px}
 @media(max-width:780px){.pdp{grid-template-columns:1fr;gap:20px}}
 .pdp .media{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);aspect-ratio:1/1}
-.pdp .media img{width:100%;height:100%;object-fit:cover;display:block}
+.pdp .media img{width:100%;height:100%;object-fit:contain;display:block}
 .pdp h1{font-size:clamp(21px,4.4vw,26px);margin:4px 0 8px;font-weight:800;line-height:1.24}
 .price{font-size:22px;font-weight:800;margin:0 0 4px}
 .tax{font-size:12.5px;color:var(--muted);margin:0 0 16px}
@@ -46,6 +46,13 @@ nav{font-size:13px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
 <div class="wrap"><div class="crumb"><a href="./">All test products</a> · Rugs</div><div class="pdp">
 <div class="media"><img src="rug-kilim.jpg" alt="Sample Kilim Rug"></div><div><div class="cat">Rugs</div><h1>Sample Kilim Rug</h1><p class="price">From ₹4,999</p><p class="tax">Sample price for testing</p>
 <div id="gslot" class="gslot"></div><div class="dims">Sizes: 4 × 6, 5 × 8, 6 × 9 and 8 × 10 ft</div><p class="note">Private Gruha test page. The product and prices are samples.</p></div></div></div>
-<script src="../embed.js" data-gruha-key="gk_demo_dkart_2f9a4e6b1c83" data-endpoint="https://txkxblempgconaeplqde.supabase.co/functions/v1/embed-render"
- data-product-name="Sample Kilim Rug" data-product-price="4999" data-product-image="rug-kilim.jpg" data-product-class="rug" data-rug-corners=""
- data-rug-sizes='[{"label": "4 × 6 ft", "l_cm": 183, "w_cm": 122, "price": 4999}, {"label": "5 × 8 ft", "l_cm": 244, "w_cm": 152, "price": 7999}, {"label": "6 × 9 ft", "l_cm": 274, "w_cm": 183, "price": 10999}, {"label": "8 × 10 ft", "l_cm": 305, "w_cm": 244, "price": 15999}]' data-mount="#gslot" data-label="See it in your room" data-currency="INR" async></script></body></html>
+<script>
+// Test page only: shows whichever sample rug is in ?rug=, then loads the button for it.
+fetch('rugs.json').then(function (r) { return r.json() }).then(function (j) {
+  var id = new URLSearchParams(location.search).get('rug') || 'kilim-rug-ivory', p = j.products.filter(function (x) { return x.id === id })[0] || j.products[0], q = function (s) { return document.querySelector(s) }
+  document.title = p.name; q('.pdp h1').textContent = p.name + (id === 'kilim-rug-ivory' ? '' : ', ' + p.color); q('.media img').src = p.image; q('.price').textContent = 'From ₹' + Math.min.apply(null, p.sizes.map(function (s) { return s.price })).toLocaleString('en-IN'); q('.dims').textContent = 'Sizes: ' + p.sizes.map(function (s) { return s.label }).join(', ')
+  var s = document.createElement('script'), a = { key: 0 }; s.src = '../embed.js'
+  a = { 'data-gruha-key': 'gk_demo_dkart_2f9a4e6b1c83', 'data-endpoint': 'https://txkxblempgconaeplqde.supabase.co/functions/v1/embed-render', 'data-product-name': p.name, 'data-product-price': p.sizes[0].price, 'data-product-image': p.image, 'data-product-class': 'rug', 'data-rug-id': p.id, 'data-rug-catalog': 'rugs.json', 'data-rug-sizes': JSON.stringify(p.sizes), 'data-mount': '#gslot', 'data-label': 'See it in your room', 'data-currency': 'INR' }
+  Object.keys(a).forEach(function (k) { s.setAttribute(k, a[k]) }); document.body.appendChild(s)
+})
+</script></body></html>

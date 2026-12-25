@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Send your room photo</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#1f2d2b;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}main{max-width:440px;margin:0 auto;padding:28px 18px}
+h1{font-size:23px;margin:0 0 6px;line-height:1.25}p{margin:0 0 18px;color:#4a5351}button{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;text-align:center;padding:16px;border-radius:13px;font-weight:700;background:#1f2d2b;color:#fff;margin-top:12px}button.l{background:#fff;color:#1f2d2b;box-shadow:inset 0 0 0 1px #cfd6d4}button:focus-visible{outline:3px solid #b08642;outline-offset:2px}button[disabled]{opacity:.5}
+img{width:100%;border-radius:13px;display:block}small{display:block;margin-top:16px;color:#4a5351;font-size:13.5px}[hidden]{display:none!important}
+</style></head><body><main>
+<h1 id="h">Send your room photo to your laptop</h1><p id="t">Stand back so the photo shows some floor and a wall.</p>
+<img id="v" alt="Your room" hidden><input id="cam" type="file" accept="image/*" capture="environment" hidden><input id="lib" type="file" accept="image/*" hidden>
+<button id="send" hidden>Send to my laptop</button><button id="take">Take a photo</button><button id="pick" class="l">Choose from my photos</button>
+<small id="s">Your photo is locked on this phone before it is sent. Only your laptop can open it, and our copy is deleted when it arrives.</small>
+</main><script type="module">
+import { lensFromExif } from './engine/place.js'
+const $ = i => document.getElementById(i), [id, k, key] = location.hash.slice(1).split('.'), EP = 'https://txkxblempgconaeplqde.supabase.co/functions/v1/room-relay'
+const end = (h, t) => { $('h').textContent = h; $('t').textContent = t; ['take', 'pick', 'send', 's'].forEach(i => { $(i).hidden = true }) }
+let out = null
+if (!id || !k || !key || !window.crypto || !crypto.subtle) end('This link is incomplete', 'Please scan the code on your laptop again.')
+$('take').onclick = () => $('cam').click(); $('pick').onclick = () => $('lib').click()
+for (const i of ['cam', 'lib']) $(i).onchange = async e => {
+  const f = e.target.files[0]; if (!f) return; const u = URL.createObjectURL(f)
+  try {
+    const im = new Image(); await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = u })
+    const z = Math.min(1, 1440 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * z); c.height = Math.round(im.naturalHeight * z); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height)
+    out = { url: c.toDataURL('image/jpeg', .92), lens: lensFromExif(await f.arrayBuffer()) }; $('v').src = out.url; $('v').hidden = false; $('send').hidden = false; $('take').className = 'l'; $('take').textContent = 'Take another photo'; $('t').textContent = 'Happy with this one?'
+  } catch (x) { $('t').textContent = 'We couldn’t open that photo. Please try another.' }
+  URL.revokeObjectURL(u); e.target.value = ''
+}
+$('send').onclick = async () => {
+  $('send').disabled = true; $('send').textContent = 'Sending…'
+  try {
+    const raw = Uint8Array.from(atob(k.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), aes = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt']), iv = crypto.getRandomValues(new Uint8Array(12))
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aes, new TextEncoder().encode(JSON.stringify(out)))), all = new Uint8Array(12 + ct.length); all.set(iv); all.set(ct, 12); let s = ''; for (let i = 0; i < all.length; i += 8192) s += String.fromCharCode(...all.subarray(i, i + 8192))
+    const r = await fetch(EP, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, key: decodeURIComponent(key), data: btoa(s) }) }); if (!r.ok) throw new Error(r.status)
+    end('Sent. Look at your laptop', 'You can close this page now.')
+  } catch (x) { $('send').disabled = false; $('send').textContent = 'Send to my laptop'; $('t').textContent = 'That didn’t go through. Please try again, or scan the code on your laptop again.' }
+}
+</script></body></html>
