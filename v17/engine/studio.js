@@ -30,7 +30,7 @@ const CSS = `
 .s-say{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:12;background:#1f2d2b;color:#fff;border-radius:10px;padding:10px 15px;font-size:13px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.3);max-width:86%;box-sizing:border-box}
 .s-mod{position:fixed;inset:0;z-index:20;background:rgba(17,20,19,.5);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}.s-mod>div{background:#fff;border-radius:16px;width:100%;max-width:600px;max-height:88vh;overflow:auto;padding:18px;box-sizing:border-box}.s-mod h4{margin:0;font-size:17px;display:flex;justify-content:space-between;align-items:center}.s-mod table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 16px}.s-mod td{padding:8px 2px;border-bottom:1px solid #eef1f0;vertical-align:top}.s-mod td:first-child{color:#6b7572;width:36%}
 .s-start{display:grid;gap:16px}.s-add{min-width:0}.s-add h4,.s-mine h4{margin:0 0 10px;font-size:15px}.s-add .g-drop.over{border-color:#1f2d2b;background:#eef3f1}.s-qr{border:1px solid #e1e6e4;border-radius:12px;padding:14px;text-align:center;margin-top:10px;font-size:12.5px;color:#4a5351;line-height:1.45}.s-qr svg{width:124px;height:124px;display:block;margin:0 auto 8px}.s-qr b{display:block;color:#1f2d2b;font-size:14px}
-.s-add .g-prev{width:auto;max-width:100%;max-height:min(44vh,420px);margin-left:auto;margin-right:auto}.s-mine{min-width:0}.s-rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.s-rm{position:relative;border:1px solid #d8dedc;border-radius:12px;background:#fff}.s-rm>button:first-child{all:unset;cursor:pointer;display:block;width:100%}.s-rm img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:11px 11px 0 0;background:#eee}.s-rm div.c{display:flex;align-items:center;justify-content:space-between;padding:3px 4px 3px 10px;font-size:12px;color:#4a5351}.s-dot{all:unset;cursor:pointer;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px}.s-dot:hover{background:#f0f3f2}
+.s-add .g-prev{width:auto;max-width:100%;max-height:min(44vh,420px);margin-left:auto;margin-right:auto}.s-add.shared{display:flex;flex-direction:column;align-items:flex-start}.s-add.shared>*{max-width:100%}.s-add.shared .g-drop,.s-add.shared .s-qr{order:5;align-self:stretch;margin-top:12px}.s-mine{min-width:0}.s-rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.s-rm{position:relative;border:1px solid #d8dedc;border-radius:12px;background:#fff}.s-rm>button:first-child{all:unset;cursor:pointer;display:block;width:100%}.s-rm img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:11px 11px 0 0;background:#eee}.s-rm div.c{display:flex;align-items:center;justify-content:space-between;padding:3px 4px 3px 10px;font-size:12px;color:#4a5351}.s-dot{all:unset;cursor:pointer;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px}.s-dot:hover{background:#f0f3f2}
 @media(max-width:899px){.s-app.wideroom .p-stage{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 4px;margin:0 -4px}.s-app .p-tools{justify-content:space-between;gap:0}.s-app .p-tools button{flex-direction:column;gap:2px;font-size:11px;padding:4px 5px;min-height:44px}}
 @media(min-width:900px){.s-app{display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px;height:calc(94vh - 118px);min-height:440px}.s-app .p-stage{grid-column:2;grid-row:1;min-width:0;align-self:center}.s-app .p-side{grid-column:1;grid-row:1;display:flex;flex-direction:column;min-height:0}.s-app .s-scroll{flex:1;min-height:0;overflow:auto;padding-right:8px}.s-tabs{margin-top:0}
 .s-start.two{grid-template-columns:320px minmax(0,1fr);gap:26px}.s-start.two .s-rooms{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}`
@@ -85,7 +85,7 @@ export function create (c) {
     c.drop.innerHTML = c.desktop ? '<b style="color:#1f2d2b">Upload your room photo</b><br><span style="font-size:12.5px">Drag and drop, or click to choose</span>' : '📷 Upload a photo of your room<br><span style="font-size:12px">tap to choose or take a photo</span>'
     ;['dragover', 'dragenter'].forEach(e => c.drop.addEventListener(e, x => { x.preventDefault(); c.drop.classList.add('over') })); c.drop.addEventListener('dragleave', () => c.drop.classList.remove('over'))
     c.drop.addEventListener('drop', x => { x.preventDefault(); c.drop.classList.remove('over'); const f = x.dataTransfer.files[0]; if (f && /^image\//.test(f.type)) photo(f) })
-    if (c.desktop && c.endpoint && window.crypto && crypto.subtle) { add.appendChild(el('<div class="s-qr"></div>')); const k = add.querySelector('.g-keep'); if (k) put(k, 'A photo you choose here stays on this device. Nothing is uploaded.') }
+    if (c.desktop && c.endpoint && window.crypto && crypto.subtle) { add.appendChild(el('<div class="s-qr"></div>')); const k = add.querySelector('.g-keep'); if (k) put(k, 'A photo you choose here stays on this device unless you share it.') }
   }
   async function paintRooms () {
     const l = await rooms.all(), mine = startEl.querySelector('.s-mine'), box = startEl.querySelector('.s-rooms'); box.textContent = ''
@@ -96,14 +96,14 @@ export function create (c) {
       t.firstElementChild.onclick = () => { use(r); place(true) }
       t.querySelector('.s-dot').onclick = e => menu(e.currentTarget, t, m => {
         const pic = async () => (await fetch(r.pic || r.url)).blob()
-        item(m, 'up', 'Download', async () => saveAs(await pic(), 'my-room.jpg')); item(m, 'share', 'Share', async () => sendPic(await pic(), 'My room'))
+        item(m, 'up', 'Download', async () => saveAs(await pic(), 'my-room.jpg')); item(m, 'share', 'Share', async () => { c.note('Making your link…'); try { const u = await linkFor(r); if (!c.desktop && navigator.share) { c.note(''); await navigator.share({ url: u }) } else { await navigator.clipboard.writeText(u); c.note('Link copied. Anyone with it can see this room for 30 days.') } } catch (e) { c.note(e && e.name === 'AbortError' ? '' : 'We couldn’t share the link. Please try again.') } })
         const d = item(m, 'bin', 'Delete', () => { if (!d.dataset.s) { d.dataset.s = 1; put(d.querySelector('span'), 'Tap again to delete'); return true } rooms.del(r.id).then(() => { if (room && room.id === r.id) clear(); paintRooms() }) }); d.classList.add('r')
       })
       box.appendChild(t)
     }
     return l
   }
-  function use (r) { room = r; c.setRoom(r.url) }
+  function use (r) { room = r; c.setRoom(r.shared ? r.pic : r.url); const a = startEl.querySelector('.s-add'); a.classList.toggle('shared', !!r.shared); put(a.querySelector('h4'), r.shared ? 'A room shared with you' : 'Add your room'); put(c.gen, r.shared ? 'Open this design' : 'Place it in my room') }
   function clear () { room = null; c.setRoom(null) }
   function photo (f) {
     const fr = new FileReader(); fr.onload = () => { const lens = lensFromExif(fr.result); c.prepPhoto(f, url => { take(url, lens) }) }; fr.readAsArrayBuffer(f)
@@ -111,6 +111,7 @@ export function create (c) {
   function take (url, lens) { stopRelay(); use({ id: uid(), url, lens, scale: null, items: null, at: Date.now() }); c.note(''); try { c.gen.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) } catch (e) {} }
   async function open () {
     if (!startEl) buildStart(); preload(); await ready; const l = await paintRooms()
+    if (c.shared) { const code = c.shared; c.shared = ''; c.note('Opening the shared room…'); let s = null; try { s = await shared(code) } catch (e) {} if (s) { use(s); c.note('Open it to move the rugs or try others. The original stays as it is.'); return } c.note('This shared link has expired or is incomplete. You can still try your own room.') }
     if (!room && l.length) { use(l[0]); c.note('Your last room is ready.') }
     startRelay()
   }
@@ -141,7 +142,7 @@ export function create (c) {
   // ---------------------------------------------------------------- placing
   // asSaved: a design opened from its card comes back exactly as it was; otherwise this page's rug goes in
   async function place (asSaved) {
-    if (!room) return; const r = room, me = ++pend; stopRelay(); c.busy(true); c.loading(null)
+    if (!room) return; if (room.shared) { asSaved = true; use(Object.assign(room, { shared: false })) } const r = room, me = ++pend; stopRelay(); c.busy(true); c.loading(null)
     try {
       await ready; const img = await loadImage(r.url)
       if (!r.read) { const [, g] = await Promise.all([tex(page), readRoom(img, r.lens, c.small, p => c.loading(p))]); if (!g.room.ok) { c.busy(false); clear(); c.show('upload'); c.note('We couldn’t find the floor in this photo. Try one that shows more of the floor and a wall.'); return } r.read = { room: g.room, mask: g.mask } }
@@ -167,7 +168,7 @@ export function create (c) {
     const side = A.app.querySelector('.p-side'), main = side.querySelector('.p-main'), m = side.querySelector('.p-m')
     A.tabs = el('<div class="s-tabs" role="tablist"></div>'); A.scroll = el('<div class="s-scroll"></div>'); A.view = el('<div></div>'); A.sim = el('<div></div>'); A.main = main
     A.foot = el('<div class="s-foot"><div class="g-quote"></div><div class="g-actions"><a class="g-buy" target="_blank" rel="noopener">Buy now</a><button class="g-wa" type="button">WhatsApp</button><a class="g-dl" href="#">Download</a></div><div class="g-keep"></div></div>')
-    put(A.foot.querySelector('.g-keep'), room.phone ? 'Your room is kept only on this device. Our copy of the phone photo is deleted.' : 'Your photo stays on this device. Nothing is uploaded.')
+    put(A.foot.querySelector('.g-keep'), room.phone ? 'Your room is kept only on this device. Our copy of the phone photo is deleted.' : 'Your photo stays on this device unless you share it.')
     side.prepend(A.tabs, A.scroll); A.scroll.append(A.view, main, A.sim, m); side.append(A.foot)
     A.foot.querySelector('.g-buy').onclick = () => c.track('buy'); A.foot.querySelector('.g-wa').onclick = () => share('wa'); A.foot.querySelector('.g-dl').onclick = e => { e.preventDefault(); ui.toBlob().then(b => saveAs(b, 'gruha-rug-in-my-room.jpg')) }
     const tools = A.app.querySelector('.p-tools'), tool = (k, i, t, f) => { const b = el('<button type="button" class="s-' + k + '" aria-label="' + t + '">' + ic(I[i], 17) + '<span>' + t + '</span></button>'); b.onclick = f; tools.append(b); return b }
@@ -268,18 +269,40 @@ export function create (c) {
   }
   function item (m, i, t, f) { const b = el('<button type="button" class="s-mi">' + ic(I[i], 17) + '<span></span></button>'); put(b.querySelector('span'), t); b.onclick = () => { if (f() !== true && openMenu) openMenu.shut() }; m.append(b); return b }
   function say (t) { const o = A.app.querySelector('.s-say'); if (o) o.remove(); const d = put(el('<div class="s-say" role="status"></div>'), t); A.app.querySelector('.p-wrap').append(d); setTimeout(() => d.remove(), 3200) }
-  const words = () => { const l = ui.list(), sum = l.reduce((n, x) => n + (Number(priceOf(x.p, x.size)) || 0), 0); return 'See how this looks in my room:\n' + l.map(x => '• ' + x.p.name + (x.p.color ? ' (' + x.p.color + ')' : '') + ', ' + x.p.sizes[x.size].label + (priceOf(x.p, x.size) ? ', ' + c.money(priceOf(x.p, x.size)) : '') + (x.p.url ? '\n  ' + x.p.url : '')).join('\n') + (l.length > 1 && sum ? '\nTotal ' + c.money(sum) : '') }
-  async function sendPic (blob, text) { const f = new File([blob], 'my-room.jpg', { type: 'image/jpeg' }); if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text }); return true } catch (e) { return e && e.name === 'AbortError' } } saveAs(blob, 'my-room.jpg'); return false }
+  const words = () => { const l = ui.list(), sum = l.reduce((n, x) => n + (Number(priceOf(x.p, x.size)) || 0), 0); return 'See how this looks in my room:\n' + l.map(x => '• ' + x.p.name + (x.p.color ? ' (' + x.p.color + ')' : '') + ', ' + x.p.sizes[x.size].label + (priceOf(x.p, x.size) ? ', ' + c.money(priceOf(x.p, x.size)) : '')).join('\n') + (l.length > 1 && sum ? '\nTotal ' + c.money(sum) : '') }
+  // A link that opens this design on the shop's own page. The room is locked here first; the key is only in the link.
+  const links = new Map(), small = async (src, q) => { const i = await loadImage(src), z = Math.min(1, 1280 / Math.max(i.naturalWidth, i.naturalHeight)), v = document.createElement('canvas'); v.width = Math.round(i.naturalWidth * z); v.height = Math.round(i.naturalHeight * z); v.getContext('2d').drawImage(i, 0, 0, v.width, v.height); return v.toDataURL('image/jpeg', q) }
+  const url64 = u => b64(u).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '')
+  function linkFor (r) {
+    const same = r.id + JSON.stringify([r.items, r.scale]); if (links.has(same)) return links.get(same)
+    const p = (async () => {
+      const id = uid(), raw = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt'])
+      const body = new TextEncoder().encode(JSON.stringify({ url: await small(r.url, .82), pic: await small(r.pic || r.url, .82), lens: r.lens || null, scale: r.scale || null, items: r.items || [] })), ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, body)), all = new Uint8Array(12 + ct.length); all.set(iv); all.set(ct, 12)
+      const res = await fetch(c.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, key: c.key, share: true, data: b64(all) }) }); if (!res.ok) throw new Error('share ' + res.status)
+      return location.href.split('#')[0] + '#gruha=' + id + '.' + url64(raw)
+    })(); p.catch(() => links.delete(same)); links.set(same, p); return p
+  }
+  async function shared (code) { // opened from such a link
+    const [id, k] = code.split('.'), j = await (await fetch(c.endpoint + '?share=' + id)).json(); if (!j.data) return null
+    const d = un64(j.data), key = await crypto.subtle.importKey('raw', un64(k.replace(/-/g, '+').replace(/_/g, '/')), 'AES-GCM', false, ['decrypt']), o = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.subarray(0, 12) }, key, d.subarray(12)))), img = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/, num = v => typeof v === 'number' && isFinite(v)
+    if (!img.test(o.url) || !img.test(o.pic)) return null
+    const items = (Array.isArray(o.items) ? o.items : []).slice(0, 6).filter(s => s && byId(String(s.pid)) && num(s.cur) && s.cur >= 0 && num(s.rot0) && num(s.turn) && Array.isArray(s.pos) && s.pos.length === 2 && s.pos.every(num)).map(s => ({ pid: String(s.pid), cur: Math.floor(s.cur), pos: s.pos, rot0: s.rot0, turn: s.turn, home: s.home && Array.isArray(s.home.pos) && s.home.pos.every(num) && num(s.home.cam) ? { pos: s.home.pos, cam: s.home.cam } : null }))
+    return { id: uid(), url: o.url, pic: o.pic, lens: num(o.lens) ? o.lens : null, scale: num(o.scale) && o.scale > .3 && o.scale < 5 ? o.scale : null, items, at: Date.now(), shared: true }
+  }
   async function share (how) {
-    c.track('share'); const t = words(), e = encodeURIComponent(t)
-    if (how === 'copy') { try { await navigator.clipboard.writeText(t); say('Copied the rug names, prices and links.') } catch (x) { say('Your browser blocked copying.') } return }
-    if (how === 'sms') { location.href = 'sms:?&body=' + e; return } if (how === 'mail') { location.href = 'mailto:?subject=' + encodeURIComponent('A rug in my room') + '&body=' + e; return }
-    if (!c.desktop) { const b = await ui.toBlob(), f = new File([b], 'gruha-rug-in-my-room.jpg', { type: 'image/jpeg' }); if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text: t }); return } catch (x) { if (x && x.name === 'AbortError') return } } }
-    window.open('https://wa.me/?text=' + e, '_blank')
+    c.track('share'); const t = words(), win = how === 'wa' ? window.open('', '_blank') : null; await write(); const l = linkFor(room), full = l.then(u => t + '\n' + u); say('Making your link…')
+    try {
+      if (how === 'copy') { // Safari only allows a copy that starts during the tap, so hand it the promise
+        try { await navigator.clipboard.write([new ClipboardItem({ 'text/plain': l.then(u => new Blob([u], { type: 'text/plain' })) })]) } catch (x) { await navigator.clipboard.writeText(await l) }
+        say('Link copied. Anyone with it can see this room for 30 days.'); return
+      }
+      const e = encodeURIComponent(await full), to = { sms: 'sms:?&body=' + e, mail: 'mailto:?subject=' + encodeURIComponent('A rug in my room') + '&body=' + e, wa: 'https://wa.me/?text=' + e }[how]; say('Your link is ready.')
+      if (how !== 'wa') location.href = to; else if (win) { win.opener = null; win.location.href = to } else location.href = to
+    } catch (x) { if (win) win.close(); say('We couldn’t make the link. Please try again.') }
   }
   function shareMenu (at) {
     menu(at, A.app.querySelector('.p-stage'), m => {
-      m.append(el('<h5>Share this look</h5>')); const r = el('<div class="s-ics"></div>'); for (const [k, i, t] of [['copy', 'copy', 'Copy'], ['sms', 'chat', 'Text'], ['wa', 'share', 'WhatsApp'], ['mail', 'mail', 'Email']]) { const b = el('<button type="button"><i>' + ic(I[i], 17) + '</i>' + t + '</button>'); b.onclick = () => { openMenu.shut(); share(k) }; r.append(b) } m.append(r, el('<h5>Download</h5>'))
+      m.append(el('<h5>Share this look</h5>')); const r = el('<div class="s-ics"></div>'); for (const [k, i, t] of [['copy', 'copy', 'Copy'], ['sms', 'chat', 'Text'], ['wa', 'share', 'WhatsApp'], ['mail', 'mail', 'Email']]) { const b = el('<button type="button"><i>' + ic(I[i], 17) + '</i>' + t + '</button>'); b.onclick = () => { openMenu.shut(); share(k) }; r.append(b) } m.append(r, el('<p style="margin:-2px 4px 10px;font-size:12px;color:#6b7572">Sends a link that opens this room. It includes your room photo, locked so that only people with the link can see it, for 30 days.</p>'), el('<h5>Download</h5>'))
       item(m, 'img', 'Room photo', () => { ui.toBlob().then(b => saveAs(b, 'gruha-rug-in-my-room.jpg')) }); item(m, 'card', 'Room and product card', () => { sheet(false).then(cv => cv.toBlob(b => saveAs(b, 'my-room-with-products.jpg'), 'image/jpeg', .9)) }); item(m, 'doc', 'Shopping list (PDF)', () => { sheet(true).then(cv => saveAs(pdf(cv), 'my-shopping-list.pdf')) })
     })
   }

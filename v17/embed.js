@@ -740,7 +740,7 @@
 
 
   // ---------------------------------------------------------------- v17: rugs, placed in the browser
-  var rugMod = null, rugUi = null, rugSizes = [], rugCorners = null
+  var rugMod = null, rugUi = null, rugShared = '', rugSizes = [], rugCorners = null
   if (RUG) {
     try { rugSizes = JSON.parse(script.getAttribute('data-rug-sizes') || '[]') } catch (e) {}
     rugSizes = rugSizes.filter(function (s) { return s && s.l_cm > 0 && s.w_cm > 0 })
@@ -750,8 +750,13 @@
     $('.g-addlook').style.display = 'none'; $('.g-cnote').style.display = 'none'
     genBtn.textContent = 'Place it in my room'
     var keep = document.createElement('div'); keep.className = 'g-keep'
-    keep.textContent = 'Your photo stays on this device. Nothing is uploaded.'
+    keep.textContent = 'Your photo stays on this device unless you share it.'
     genBtn.parentNode.insertBefore(keep, genBtn.nextSibling)
+  }
+  // A shared design: /product#gruha=<id>.<key> opens the tool by itself.
+  if (RUG) {
+    var sh = /^#gruha=([0-9a-f-]{36}\.[\w-]{22})$/.exec(location.hash)
+    if (sh) { rugShared = sh[1]; try { history.replaceState(null, '', location.href.split('#')[0]) } catch (e) {} setTimeout(open, 0) }
   }
   // The whole rug studio (catalogue, saved rooms, phone hand-off, share) lives in engine/studio.js.
   function rugEngine () {
@@ -762,7 +767,7 @@
           $: $, root: root, show: show, product: product, sizes: rugSizes, id: script.getAttribute('data-rug-id') || '',
           image: script.getAttribute('data-rug-image') || product.image_url, corners: rugCorners, catalogUrl: script.getAttribute('data-rug-catalog') || '',
           money: money, track: track, tagCart: tagCart, prepPhoto: prepPhoto, key: cfg.key, endpoint: cfg.endpoint.replace(/embed-render.*$/, 'room-relay'),
-          phoneUrl: BASE + 'phone.html', qr: loadQrLib, desktop: isDesktop(), small: !isDesktop(), drop: dropEl, gen: genBtn, note: roomNote, fail: rugFail,
+          phoneUrl: BASE + 'phone.html', shared: rugShared, qr: loadQrLib, desktop: isDesktop(), small: !isDesktop(), drop: dropEl, gen: genBtn, note: roomNote, fail: rugFail,
           visible: function () { return ov.classList.contains('open') },
           setRoom: function (url) { roomDataUrl = url; photoWarnings = []; prev.style.display = url ? 'block' : 'none'; if (url) prev.src = url; updateGen() },
           busy: function (on) { inFlight = on; if (on) show('load') },
