@@ -796,7 +796,7 @@
     }).then(function (img) {
       return Promise.all([rugTex, M.readRoom(img, rugRoom.lens, small, function (pct) {
         bar.style.display = pct < 100 ? '' : 'none'; bar.firstChild.style.width = pct + '%'
-        tx.textContent = pct < 100 ? 'Getting the room tool ready (first time only)…' : 'Finding the floor in your photo…'
+        tx.textContent = pct < 100 ? 'Getting the room tool ready: ' + Math.round(pct || 0) + '%. This happens only the first time.' : 'Finding the floor in your photo…'
       })])
     }).then(function (r) {
       if (!r[1].room.ok) {
