@@ -9,7 +9,7 @@
  *   node scripts/failure_messages.mjs                         # against a local copy of this repo
  *   URL=https://room.gruhalabs.com node scripts/failure_messages.mjs   # against the live site
  *
- * Run it before every release of the widget (v16/embed.js since 22 Dec 2026).
+ * Run it before every release of the widget (v17/embed.js since 25 Dec 2026).
  */
 import { chromium } from '/Users/harshgarg/Desktop/Gruha/code/design-your-dream-home/node_modules/playwright/index.mjs'
 import { spawn } from 'child_process'

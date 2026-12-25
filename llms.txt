@@ -16,7 +16,7 @@ Gruha is made in India (Hyderabad). It is an AI render of a photo of the shopper
 3. The product appears in it at its real size, lit by the light already in that room. It takes about a minute.
 4. An itemised quote in ₹, with a buy link to the product page.
 
-Several products can be placed in one room, with colour and fabric variants. Shoppers can share the render on WhatsApp or download it. Brands get a live usage dashboard, the most-visualised products and a CSV export. Consent is taken before any photo is sent, and photos are deleted after 90 days.
+Several products can be placed in one room, with colour and fabric variants. Shoppers can share the render on WhatsApp or download it. Brands get a live usage dashboard, the most-visualised products and a CSV export. Consent is taken before any photo is sent, and photos are deleted after 90 days. Photos may help train Gruha’s own AI unless the shopper chooses "this preview only".
 
 ## Pricing
 

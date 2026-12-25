@@ -89,7 +89,7 @@
     noteEls.forEach(function (x) {
       var out = optedOut()
       x[0].innerHTML = 'By tapping ' + x[1] + ', you agree to Gruha using your photo to create this preview' +
-        (out ? ' only' : ' and to improve our previews') + '. It stays private and can be deleted on request. ' +
+        (out ? ' only' : ' and to train our AI to make better ones') + '. It stays private and can be deleted on request. ' +
         '<a href="' + PRIVACY_URL + '" target="_blank" rel="noopener">Privacy note</a> &middot; ' +
         '<button type="button" class="g-optout">' + (out ? 'Undo' : 'Use it for this preview only') + '</button>'
       x[0].querySelector('.g-optout').addEventListener('click', function () {
@@ -109,7 +109,7 @@
   }
   function shopperMsg (e) { return (e && e.srv && e.message) || MSG_TEMP }
   var BASE = script.src.replace(/[^\/]*$/, '')
-  var PRIVACY_URL = BASE + 'privacy.html'   // LAUNCH: this text also replaces /privacy.html
+  var PRIVACY_URL = BASE + '../privacy.html'
   // Stable random per-browser id, used only for the per-device daily cap. Not personal data;
   // the server stores it hashed. Clearing it is possible, which is why an IP cap backs it up.
   // 16 Nov 2026: funnel beacon — counts button opens and photo picks (no image is sent, nothing is
