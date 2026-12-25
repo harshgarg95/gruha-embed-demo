@@ -806,7 +806,7 @@
       }
       show('place')
       var box = $('.g-place'); box.innerHTML = '<div class="g-pl"></div><div class="g-quote"></div><div class="g-actions"><a class="g-buy" target="_blank" rel="noopener">Buy now</a><button class="g-wa" type="button">Share on WhatsApp</button><a class="g-dl" href="#">Download</a></div><button class="g-link g-other" type="button">↻ Try another room</button><div class="g-keep">Your photo stays on this device. Nothing is uploaded.</div>'
-      var priceOf = function (s) { return s.price != null ? s.price : product.price_inr }, now = rugSizes[0]
+      var priceOf = function (s) { return s.price != null ? s.price : product.price_inr }, now = rugSizes[0], chosen = [now]
       var quote = box.querySelector('.g-quote'), act = box.querySelector('.g-actions'), buy = box.querySelector('.g-buy')
       if (product.buy_link) buy.href = product.buy_link; else buy.style.display = 'none'
       buy.addEventListener('click', function () { track('buy') })
@@ -817,13 +817,18 @@
       })
       box.querySelector('.g-wa').addEventListener('click', function () {
         track('share')
-        var msg = 'Check out the ' + product.name + ' (' + now.label + ') in my room, ' + money(priceOf(now)) + (product.buy_link ? '  ' + product.buy_link : '')
+        var msg = 'Check out the ' + product.name + ' (' + chosen.map(function (c) { return c.label }).join(' + ') + ') in my room, ' + money(chosen.reduce(function (n, c) { return n + (Number(priceOf(c)) || 0) }, 0)) + (product.buy_link ? '  ' + product.buy_link : '')
         var fb = function () { window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank') }
         file().then(function (f) { if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], text: msg }).catch(function (e) { if (!e || e.name !== 'AbortError') fb() }); else fb() }).catch(fb)
       })
       return M.mount({
         el: box.querySelector('.g-pl'), roomUrl: rugRoom.url, tex: r[0], sizes: rugSizes, room: r[1].room, mask: r[1].mask, scale: rugRoom.scale, small: small,
-        onSize: function (s) { now = s; quote.innerHTML = ''; var d = document.createElement('div'); d.className = 'g-tot'; d.style.cssText = 'border:0;margin:0;padding:0;gap:12px'; d.innerHTML = '<span></span><span></span>'; d.firstChild.textContent = product.name + ', ' + s.label; d.lastChild.textContent = priceOf(s) ? money(priceOf(s)) : ''; quote.appendChild(d) },
+        onSize: function (s, i, all) {
+          now = s; chosen = all && all.length ? all : [s]; quote.innerHTML = ''; var many = chosen.length > 1, sum = 0
+          var row = function (cls, a, b) { var d = document.createElement('div'); d.className = cls; if (!many) d.style.cssText = 'border:0;margin:0;padding:0;gap:12px'; d.innerHTML = '<span></span><span></span>'; d.firstChild.textContent = a; d.lastChild.textContent = b; quote.appendChild(d) }
+          chosen.forEach(function (c) { sum += Number(priceOf(c)) || 0; row(many ? 'g-row' : 'g-tot', product.name + ', ' + c.label, priceOf(c) ? money(priceOf(c)) : '') })
+          if (many) row('g-tot', 'Total', sum ? money(sum) : '')
+        },
         onScale: function (v) { rugRoom.scale = v; rugStore() },
         onMode: function (on) { act.style.display = quote.style.display = on ? 'none' : '' },
       }).then(function (ui) { rugUi = ui; inFlight = false; tagCart([product.name]); if (host.__gruha) host.__gruha.place = ui })
