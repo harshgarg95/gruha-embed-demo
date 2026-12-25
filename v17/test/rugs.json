@@ -7,6 +7,7 @@
    "color": "Ivory",
    "hex": "#efe6d3",
    "image": "rugs/kilim-rug-ivory.jpg",
+   "thumb": "rugs/kilim-rug-ivory-s.jpg",
    "url": "rug-kilim.html?rug=kilim-rug-ivory",
    "sizes": [
     {
@@ -42,6 +43,7 @@
    "color": "Rust",
    "hex": "#c8693f",
    "image": "rugs/kilim-rug-rust.jpg",
+   "thumb": "rugs/kilim-rug-rust-s.jpg",
    "url": "rug-kilim.html?rug=kilim-rug-rust",
    "sizes": [
     {
@@ -77,6 +79,7 @@
    "color": "Sage",
    "hex": "#9fb08c",
    "image": "rugs/kilim-rug-sage.jpg",
+   "thumb": "rugs/kilim-rug-sage-s.jpg",
    "url": "rug-kilim.html?rug=kilim-rug-sage",
    "sizes": [
     {
@@ -112,6 +115,7 @@
    "color": "Indigo",
    "hex": "#2f4a72",
    "image": "rugs/stripe-dhurrie-indigo.jpg",
+   "thumb": "rugs/stripe-dhurrie-indigo-s.jpg",
    "url": "rug-kilim.html?rug=stripe-dhurrie-indigo",
    "sizes": [
     {
@@ -153,6 +157,7 @@
    "color": "Mustard",
    "hex": "#d3a13b",
    "image": "rugs/stripe-dhurrie-mustard.jpg",
+   "thumb": "rugs/stripe-dhurrie-mustard-s.jpg",
    "url": "rug-kilim.html?rug=stripe-dhurrie-mustard",
    "sizes": [
     {
@@ -194,6 +199,7 @@
    "color": "Charcoal",
    "hex": "#4a4a4c",
    "image": "rugs/stripe-dhurrie-charcoal.jpg",
+   "thumb": "rugs/stripe-dhurrie-charcoal-s.jpg",
    "url": "rug-kilim.html?rug=stripe-dhurrie-charcoal",
    "sizes": [
     {
@@ -235,6 +241,7 @@
    "color": "Beige",
    "hex": "#d9cbb2",
    "image": "rugs/border-rug-beige.jpg",
+   "thumb": "rugs/border-rug-beige-s.jpg",
    "url": "rug-kilim.html?rug=border-rug-beige",
    "sizes": [
     {
@@ -270,6 +277,7 @@
    "color": "Green",
    "hex": "#6f8a72",
    "image": "rugs/border-rug-green.jpg",
+   "thumb": "rugs/border-rug-green-s.jpg",
    "url": "rug-kilim.html?rug=border-rug-green",
    "sizes": [
     {
@@ -305,6 +313,7 @@
    "color": "Red",
    "hex": "#9c3030",
    "image": "rugs/medallion-rug-red.jpg",
+   "thumb": "rugs/medallion-rug-red-s.jpg",
    "url": "rug-kilim.html?rug=medallion-rug-red",
    "sizes": [
     {
@@ -340,6 +349,7 @@
    "color": "Navy",
    "hex": "#27345c",
    "image": "rugs/medallion-rug-navy.jpg",
+   "thumb": "rugs/medallion-rug-navy-s.jpg",
    "url": "rug-kilim.html?rug=medallion-rug-navy",
    "sizes": [
     {
@@ -375,6 +385,7 @@
    "color": "Ivory",
    "hex": "#e8dfcb",
    "image": "rugs/medallion-rug-ivory.jpg",
+   "thumb": "rugs/medallion-rug-ivory-s.jpg",
    "url": "rug-kilim.html?rug=medallion-rug-ivory",
    "sizes": [
     {
@@ -410,6 +421,7 @@
    "color": "Grey",
    "hex": "#a9a9a6",
    "image": "rugs/checks-rug-grey.jpg",
+   "thumb": "rugs/checks-rug-grey-s.jpg",
    "url": "rug-kilim.html?rug=checks-rug-grey",
    "sizes": [
     {
@@ -445,6 +457,7 @@
    "color": "Terracotta",
    "hex": "#c4704f",
    "image": "rugs/checks-rug-terracotta.jpg",
+   "thumb": "rugs/checks-rug-terracotta-s.jpg",
    "url": "rug-kilim.html?rug=checks-rug-terracotta",
    "sizes": [
     {
@@ -480,6 +493,7 @@
    "color": "Sand",
    "hex": "#d2bf9e",
    "image": "rugs/plain-rug-sand.jpg",
+   "thumb": "rugs/plain-rug-sand-s.jpg",
    "url": "rug-kilim.html?rug=plain-rug-sand",
    "sizes": [
     {
@@ -515,6 +529,7 @@
    "color": "Blue",
    "hex": "#7d95a8",
    "image": "rugs/plain-rug-blue.jpg",
+   "thumb": "rugs/plain-rug-blue-s.jpg",
    "url": "rug-kilim.html?rug=plain-rug-blue",
    "sizes": [
     {

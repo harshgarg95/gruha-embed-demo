@@ -54,10 +54,10 @@ out = []
 for name, cat, fn, price, runner, cols in D:
     for col, hx, arg in cols:
         id = (name.replace('Sample ', '') + '-' + col).lower().replace(' ', '-'); f = 'rugs/' + id + '.jpg'
-        fn(arg or (235, 235, 235)).save(f'{R}/{f}', quality=86)
+        fn(arg or (235, 235, 235)).save(f'{R}/{f}', quality=80); Image.open(f'{R}/{f}').resize((240, 360), Image.LANCZOS).save(f'{R}/rugs/{id}-s.jpg', quality=72)
         sz = [{'label': l, 'l_cm': S[l][0], 'w_cm': S[l][1], 'price': p} for l, p in zip(S, price)]
         if runner: sz.append({'label': '2.5 × 8 ft runner', 'l_cm': 244, 'w_cm': 76, 'price': runner})
-        out.append({'id': id, 'name': name, 'category': cat, 'color': col, 'hex': hx, 'image': f, 'url': 'rug-kilim.html?rug=' + id, 'sizes': sz})
+        out.append({'id': id, 'name': name, 'category': cat, 'color': col, 'hex': hx, 'image': f, 'thumb': 'rugs/' + id + '-s.jpg', 'url': 'rug-kilim.html?rug=' + id, 'sizes': sz})
 json.dump({'products': out}, open(R + '/rugs.json', 'w'), ensure_ascii=False, indent=1)
 ims = [Image.open(f"{R}/{p['image']}") for p in out]; sh = Image.new('RGB', (len(ims) * 130, 190), 'white')
 for i, im in enumerate(ims): im = im.rotate(90, expand=True) if im.width > im.height else im; sh.paste(im.resize((120, 180)), (i * 130 + 5, 5))

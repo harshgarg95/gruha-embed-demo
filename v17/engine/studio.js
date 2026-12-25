@@ -65,7 +65,7 @@ export function create (c) {
   const ready = (async () => {
     if (c.catalogUrl) try {
       const j = await (await fetch(c.catalogUrl)).json(), at = u => u ? new URL(u, new URL(c.catalogUrl, location.href)).href : ''
-      cat = (j.products || []).filter(p => p && p.id && p.image && (p.sizes || []).some(s => s.l_cm > 0 && s.w_cm > 0)).map(p => ({ id: String(p.id), name: String(p.name), category: p.category || '', color: p.color || '', hex: /^#[0-9a-f]{3,8}$/i.test(p.hex) ? p.hex : '#ccc', image: at(p.image), url: /^https?:/.test(at(p.url)) ? at(p.url) : '', corners: p.corners, price: p.price, sizes: p.sizes.filter(s => s.l_cm > 0 && s.w_cm > 0).map(slim) }))
+      cat = (j.products || []).filter(p => p && p.id && p.image && (p.sizes || []).some(s => s.l_cm > 0 && s.w_cm > 0)).map(p => ({ id: String(p.id), name: String(p.name), category: p.category || '', color: p.color || '', hex: /^#[0-9a-f]{3,8}$/i.test(p.hex) ? p.hex : '#ccc', image: at(p.image), thumb: at(p.thumb || p.image), url: /^https?:/.test(at(p.url)) ? at(p.url) : '', corners: p.corners, price: p.price, sizes: p.sizes.filter(s => s.l_cm > 0 && s.w_cm > 0).map(slim) }))
     } catch (e) { cat = [] }
     page = cat.find(p => p.id === c.id)
     if (!page) { page = { id: c.id || 'page', name: c.product.name, category: '', color: '', hex: '#ccc', image: new URL(c.image, location.href).href, url: c.product.buy_link || '', corners: c.corners, price: c.product.price_inr, sizes: c.sizes.map(slim) }; cat = [page, ...cat] }
@@ -186,7 +186,7 @@ export function create (c) {
     A.view.textContent = ''; A.sim.textContent = ''
     ;({ catalog: filtering ? vFilters : vCatalog, room: vRoom, recent: vRecent, detail: vDetail })[tab](l, a); quote(l, a); frame()
   }
-  function thumb (p, f, t) { const b = el('<button type="button" class="s-pic"><img alt="" loading="lazy"></button>'); b.querySelector('img').src = p.image; b.setAttribute('aria-label', t || p.name); if (f) b.onclick = f; return b }
+  function thumb (p, f, t) { const b = el('<button type="button" class="s-pic"><img alt="" loading="lazy"></button>'); b.querySelector('img').src = p.thumb || p.image; b.setAttribute('aria-label', t || p.name); if (f) b.onclick = f; return b }
   function heart (p) { const b = el('<button type="button" class="s-hrt">' + ic(I.heart, 16) + '</button>'), f = () => store('gruha_fav').includes(p.id), d = () => { b.classList.toggle('on', f()); b.setAttribute('aria-pressed', f()); b.setAttribute('aria-label', (f() ? 'Remove from' : 'Add to') + ' favourites') }; d(); b.onclick = e => { e.stopPropagation(); store('gruha_fav', f() ? store('gruha_fav').filter(x => x !== p.id) : [p.id, ...store('gruha_fav')].slice(0, 200)); d() }; return b }
   const btn = (t, f, k) => { const b = put(document.createElement('button'), t); b.type = 'button'; b.className = 's-b' + (k ? ' ' + k : ''); b.onclick = f; return b }, lnk = (t, f) => { const b = btn(t, f); b.className = 's-l'; return b }
   async function wear (p, how, size) { // how: 'swap' the selected rug, or 'add' another
@@ -232,7 +232,7 @@ export function create (c) {
     const l = store('gruha_recent').map(x => ({ p: byId(x.id), size: x.size })).filter(x => x.p); if (!l.length) A.view.append(el('<div class="s-empty">Rugs you try will show here.</div>'))
     for (const x of l) { const size = Math.min(x.size || 0, x.p.sizes.length - 1), [d, t] = line(x.p, size); t.append(lnk('Product details', () => details(x.p, size))); const r = el('<div class="s-row"></div>'); r.append(btn('+ Add', () => wear(x.p, 'add', size)), btn('Replace', () => wear(x.p, 'swap', size), 'd')); t.append(r); const k = el('<button type="button" class="s-hrt" aria-label="Remove from recent">' + ic(I.x, 14) + '</button>'); k.onclick = () => { store('gruha_recent', store('gruha_recent').filter(y => y.id !== x.p.id)); paint() }; d.append(k); A.view.append(d) }
   }
-  function swatches (p, f) { const v = fams.get(p.name); if (v.length < 2) return null; const s = el('<div class="s-sw"></div>'); for (const x of v) { const b = el('<button type="button"><img alt=""></button>'); b.querySelector('img').src = x.image; b.classList.toggle('on', x.id === p.id); b.setAttribute('aria-label', x.color); b.setAttribute('aria-pressed', x.id === p.id); b.title = x.color; b.onclick = () => f(x); s.append(b) } return s }
+  function swatches (p, f) { const v = fams.get(p.name); if (v.length < 2) return null; const s = el('<div class="s-sw"></div>'); for (const x of v) { const b = el('<button type="button"><img alt=""></button>'); b.querySelector('img').src = x.thumb || x.image; b.classList.toggle('on', x.id === p.id); b.setAttribute('aria-label', x.color); b.setAttribute('aria-pressed', x.id === p.id); b.title = x.color; b.onclick = () => f(x); s.append(b) } return s }
   function vDetail (l, a) {
     const p = a.p; if (cat.length > 1) { const b = lnk('Back to catalogue', () => { tab = 'catalog'; paint() }); A.view.append(b) }
     const top = el('<div class="s-top"></div>'), pic = thumb(p, () => details(p, a.size), p.name + ' details'), box = el('<div style="position:relative;flex:0 0 104px"></div>'), t = el('<div class="s-tx"></div>'); pic.style.width = '104px'; box.append(pic, heart(p))
